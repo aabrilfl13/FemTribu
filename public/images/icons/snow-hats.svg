@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="700" height="1100" viewBox="0 0 700 1100">
+  <defs>
+    <g id="hat">
+      <path fill="#b84f40" d="M14 60C18 34 32 10 54 8c18-1 30 14 34 36-8-8-14-12-20-12 6 8 9 18 10 28Z"/>
+      <rect x="6" y="56" width="80" height="17" rx="8.5" fill="#fffaf2" stroke="#e3d8c6" stroke-width="3"/>
+      <circle cx="89" cy="48" r="9" fill="#fffaf2" stroke="#e3d8c6" stroke-width="3"/>
+    </g>
+  </defs>
+  <use xlink:href="#hat" transform="translate(80 170) rotate(-16) scale(.24)"/>
+  <use xlink:href="#hat" transform="translate(560 520) rotate(8) scale(.2)"/>
+  <use xlink:href="#hat" transform="translate(300 800) rotate(14) scale(.22)"/>
+</svg>
