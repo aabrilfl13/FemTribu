@@ -5,14 +5,14 @@
 	width: 100%;
 	height: 100%;
 	pointer-events: none; /* Crucial: permite clicar a través de la nieve */
-	z-index: 99999; /* Para que caiga por encima de todo */
+	z-index: 996; /* Sobre el contenido, por debajo del menú, los botones flotantes y las cookies */
 	overflow: hidden;
 }
 
 .snow {
 	display: block;
 	position: absolute;
-	top: 0;
+	top: -550px; /* Un mosaico extra arriba: el bucle no deja huecos */
 	left: 0;
 	right: 0;
 	bottom: 0;
@@ -28,27 +28,37 @@
 		radial-gradient(6px 6px at 250px 400px, #fff, transparent),
 		radial-gradient(3px 3px at 350px 500px, #fff, transparent);
 	background-size: 550px 550px;
-	animation: snow 10s linear infinite;
+	animation: snow 5s linear infinite;
 	opacity: 0.8;
 }
 
 .snow:nth-child(2) {
 	background-image:
 		radial-gradient(3px 3px at 150px 50px, #fff, transparent),
-		radial-gradient(5px 5px at 250px 150px, #fff, transparent),
-		radial-gradient(2px 2px at 350px 250px, #fff, transparent);
-	background-size: 350px 350px;
-	animation-duration: 7s; /* Cae más rápido */
-	animation-direction: normal;
+		radial-gradient(5px 5px at 250px 150px, #fff, transparent);
+	background-size: 275px 275px; /* Divisor de 550px para que el bucle encaje */
+	animation-duration: 3.5s; /* Cae más rápido */
 	opacity: 0.6;
 	filter: blur(1px); /* Efecto de profundidad */
 }
 
+/* Gorros de Papá Noel: pocos y a la misma velocidad que los copos */
+.snow:nth-child(3) {
+	--fall: 1100px;
+	top: -1100px;
+	background-image: url("/images/icons/snow-hats.svg");
+	background-size: 700px 1100px;
+	animation-duration: 10s;
+}
+
 @keyframes snow {
-	0% {
-		transform: translateY(-550px);
+	to {
+		transform: translateY(var(--fall, 550px));
 	}
-	100% {
-		transform: translateY(550px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.snow-container {
+		display: none;
 	}
 }
