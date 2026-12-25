@@ -11,50 +11,50 @@
 	--font-body: "Questrial", sans-serif;
 
 	/* Primary palette - Verde bosque */
-	--color-primary: oklch(33% 0.03 155);
+	--color-primary: #37443a;
 	--color-primary-foreground: oklch(97% 0.02 85);
 
 	/* Secondary - Verde salvia */
-	--color-secondary: oklch(58% 0.04 145);
+	--color-secondary: #6a8067;
 	--color-secondary-foreground: oklch(97% 0.02 85);
 
 	/* Background - Crema cálido */
-	--color-background: oklch(97% 0.02 85);
-	--color-foreground: oklch(20% 0.02 155);
+	--color-background: #fff5eb;
+	--color-foreground: #18201a;
 
-	/* Named colors from brand manual */
-	--color-coral: rgb(204, 124, 118); /* #CB6E5F */
-	--color-coral-light: rgb(227, 161, 150); /* #D5A18E */
-	--color-terracotta: rgb(184, 79, 64); /* #A22F11 */
-	--color-terracotta-dark: rgb(130, 44, 37); /* #621B00 */
-	--color-sage: rgb(108, 129, 108); /* #6A8067 */
-	--color-forest: #293a2f; /* #37443A */
-	--color-forest-dark: rgb(15, 25, 18); /* #18201A */
-	--color-cream: rgb(251, 244, 230); /* #FFF5EB */
+	/* Named colors: exact values from the brand manual, p. 11 */
+	--color-coral: #cb6e5f;
+	--color-coral-light: #d5a18e;
+	--color-terracotta: #a22f11;
+	--color-terracotta-dark: #621b00;
+	--color-sage: #6a8067;
+	--color-forest: #37443a;
+	--color-forest-dark: #18201a;
+	--color-cream: #fff5eb;
 
 	/* Card surfaces */
-	--color-card: oklch(97% 0.02 85);
+	--color-card: #fff5eb;
 	--color-card-foreground: oklch(20% 0.02 155);
 
-	--color-popover: oklch(97% 0.02 85);
+	--color-popover: #fff5eb;
 	--color-popover-foreground: oklch(20% 0.02 155);
 
 	/* Muted tones */
 	--color-muted: oklch(93% 0.01 85);
 	--color-muted-foreground: oklch(45% 0.03 155);
 
-	/* Accent - Terracota (54% for WCAG AA 4.5:1 on cream) */
-	--color-accent: oklch(54% 0.14 30);
+	/* Accent - Terracota (6.6:1 on cream) */
+	--color-accent: #a22f11;
 	--color-accent-foreground: oklch(97% 0.02 85);
 
 	/* Destructive */
-	--color-destructive: oklch(54% 0.14 30);
+	--color-destructive: #a22f11;
 	--color-destructive-foreground: oklch(97% 0.02 85);
 
 	/* Borders and inputs */
 	--color-border: oklch(88% 0.02 155);
 	--color-input: oklch(88% 0.02 155);
-	--color-ring: oklch(54% 0.14 30);
+	--color-ring: #a22f11;
 
 	/* Radius */
 	--radius-lg: 0.75rem;
@@ -112,6 +112,28 @@ h6 {
 	letter-spacing: -0.025em;
 }
 
+button,
+summary,
+select,
+label[for] {
+	cursor: pointer;
+}
+
+:disabled {
+	cursor: not-allowed;
+}
+
+/* Visible keyboard focus everywhere; components may override it */
+:where(a, button, summary, input, select, textarea):focus-visible {
+	outline: 3px solid var(--color-ring);
+	outline-offset: 3px;
+}
+
+.bg-forest :focus-visible,
+.footer :focus-visible {
+	outline-color: var(--color-coral-light);
+}
+
 /* Custom utilities */
 @utility shape-organic {
 	border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
@@ -133,17 +155,11 @@ h6 {
 	mask: var(--motif) center / contain no-repeat;
 }
 
-/* Subtle organic "cells" texture (recurso gráfico del manual, pág. 13). */
+/* "Células" pattern (recurso gráfico del manual, pág. 13). Drop it on a solid
+   brand-colour panel as an absolutely positioned layer. */
 @utility bg-organic-cells {
-	background-image:
-		radial-gradient(circle at 20% 30%, currentColor 0 1.5px, transparent 2px),
-		radial-gradient(circle at 70% 65%, currentColor 0 1.5px, transparent 2px),
-		radial-gradient(circle at 45% 85%, currentColor 0 1.5px, transparent 2px);
-	background-size: 90px 90px;
-	background-position:
-		0 0,
-		30px 30px,
-		60px 10px;
+	background-image: url("/images/patterns/celulas.svg");
+	background-size: 260px;
 }
 
 @utility text-gradient-organic {
@@ -337,24 +353,6 @@ h6 {
 	}
 }
 
-@keyframes marquee-x {
-	from {
-		transform: translateX(0);
-	}
-	to {
-		transform: translateX(calc(-100% - var(--gap, 1rem)));
-	}
-}
-
-@keyframes marquee-y {
-	from {
-		transform: translateY(0);
-	}
-	to {
-		transform: translateY(calc(-100% - var(--gap, 1rem)));
-	}
-}
-
 @keyframes scale-in {
 	from {
 		opacity: 0;
@@ -371,47 +369,47 @@ h6 {
 }
 
 @utility animate-fade-up {
-	animation: fade-up 0.8s ease-out forwards;
+	animation: fade-up 0.8s ease-out both;
 }
 
 @utility animate-fade-in {
-	animation: fade-in 0.6s ease-out forwards;
+	animation: fade-in 0.6s ease-out both;
 }
 
 @utility animate-slide-in-right {
-	animation: slide-in-right 0.8s ease-out forwards;
+	animation: slide-in-right 0.8s ease-out both;
 }
 
 @utility animate-slide-in-left {
-	animation: slide-in-left 0.8s ease-out forwards;
+	animation: slide-in-left 0.8s ease-out both;
 }
 
 @utility animate-slide-in-down {
-	animation: slide-in-down 0.8s ease-out forwards;
+	animation: slide-in-down 0.8s ease-out both;
 }
 
 @utility animate-slide-in-up {
-	animation: slide-in-up 0.8s ease-out forwards;
+	animation: slide-in-up 0.8s ease-out both;
 }
 
 @utility animate-slide-in-diagonal-up-left {
-	animation: slide-in-diagonal-up-left 0.8s ease-out forwards;
+	animation: slide-in-diagonal-up-left 0.8s ease-out both;
 }
 
 @utility animate-slide-in-diagonal-up-right {
-	animation: slide-in-diagonal-up-right 0.8s ease-out forwards;
+	animation: slide-in-diagonal-up-right 0.8s ease-out both;
 }
 
 @utility animate-slide-in-diagonal-down-left {
-	animation: slide-in-diagonal-down-left 0.8s ease-out forwards;
+	animation: slide-in-diagonal-down-left 0.8s ease-out both;
 }
 
 @utility animate-slide-in-diagonal-down-right {
-	animation: slide-in-diagonal-down-right 0.8s ease-out forwards;
+	animation: slide-in-diagonal-down-right 0.8s ease-out both;
 }
 
 @utility animate-scale-in {
-	animation: scale-in 0.6s ease-out forwards;
+	animation: scale-in 0.6s ease-out both;
 }
 
 @utility animate-bounce {
