@@ -107,7 +107,7 @@ const contactSchema = {
 		<!-- Direct channels, over the photo -->
 		<section class="bg-forest relative isolate overflow-hidden">
 			<div
-				class="photo-shade absolute inset-x-0 top-0 -z-10 h-[23rem] lg:left-[calc(max(0px,(100vw-72rem)/2)+26rem)] lg:h-full"
+				class="photo-shade absolute inset-x-0 top-0 -z-10 h-[23rem] lg:left-[calc(max(0px,(100vw-var(--container-page))/2)+26rem)] lg:h-full"
 			>
 				<img
 					src="/images/mujeres-circulo.webp"
@@ -118,7 +118,7 @@ const contactSchema = {
 					class="h-full w-full object-cover object-[50%_35%]"
 				/>
 			</div>
-			<div class="mx-auto w-full max-w-6xl px-4 pt-56 pb-8 lg:px-8 lg:py-20">
+			<div class="max-w-page mx-auto w-full px-4 pt-56 pb-8 lg:px-8 lg:py-20">
 				<div class="lg:max-w-md">
 					<h1 class="font-display text-cream text-[2.75rem] leading-tight font-medium lg:text-7xl">
 						¿Hablamos?
@@ -156,7 +156,7 @@ const contactSchema = {
 
 		<!-- Contact form, folded -->
 		<section id="email-form-section" class="text-forest-dark scroll-mt-20 px-4 py-6 lg:py-16">
-			<details class="group mx-auto max-w-3xl rounded-3xl bg-[#f7e3d6] px-5 sm:px-10">
+			<details class="group max-w-text mx-auto rounded-3xl bg-[#f7e3d6] px-5 sm:px-10">
 				<summary
 					class="font-display flex min-h-18 list-none items-center justify-between gap-4 rounded-3xl py-3 text-xl font-semibold lg:text-2xl [&::-webkit-details-marker]:hidden"
 				>
@@ -302,7 +302,7 @@ const contactSchema = {
 		<!-- Practical details -->
 		<section class="border-forest/20 border-t py-10 lg:py-14">
 			<dl
-				class="text-forest-dark grid gap-7 px-4 text-lg sm:grid-cols-3 lg:px-[calc(max(0px,(100vw-72rem)/2)+2rem)]"
+				class="text-forest-dark grid gap-7 px-4 text-lg sm:grid-cols-3 lg:px-[calc(max(0px,(100vw-var(--container-page))/2)+2rem)]"
 			>
 				<div>
 					<dt class="font-display text-xl font-semibold">Cuándo</dt>

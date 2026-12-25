@@ -6,6 +6,12 @@
 	/* Breakpoints */
 	--breakpoint-2xl: 1400px;
 
+	/* Width hierarchy: max-w-page (nav, footer, heroes, grids), max-w-content (one
+	   featured block, centred titles), max-w-text (reading, FAQs, forms) */
+	--container-page: 72rem;
+	--container-content: 56rem;
+	--container-text: 42rem;
+
 	/* Font families */
 	--font-display: "Zodiak", Georgia, serif;
 	--font-body: "Questrial", sans-serif;
@@ -459,8 +465,11 @@ section {
 	margin: 0;
 }
 
+/* Page shell. Unlayered, so it beats max-w-* on the same element: put narrower
+   widths on a child. */
 .container {
 	width: 100%;
+	max-width: var(--container-page);
 	margin-inline: auto;
 	padding-inline: 1rem;
 }
@@ -474,11 +483,5 @@ section {
 @media (min-width: 1024px) {
 	.container {
 		padding-inline: 2rem;
-	}
-}
-
-@media (min-width: 1536px) {
-	.container {
-		max-width: 1400px;
 	}
 }

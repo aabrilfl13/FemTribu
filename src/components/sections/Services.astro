@@ -95,7 +95,7 @@ const femmbarreFeatures = [
 			subtitle={`Te ayudo a entender tu cuerpo, a resolver tus dudas y a decidir con calma. Cada consulta cuesta ${CONSULTATION_PRICE}€ y dura ${CONSULTATION_DURATION}. Puedes venir a Valencia o conectarte desde casa.`}
 		/>
 
-		<div class="mx-auto grid max-w-6xl gap-6 lg:grid-cols-6">
+		<div class="max-w-page mx-auto grid gap-6 lg:grid-cols-6">
 			{
 				[...mainMoments, ...otherMoments].map((moment, index) => {
 					const isMain = index < mainMoments.length
@@ -150,7 +150,7 @@ const femmbarreFeatures = [
 			<Button href="/servicios" variant="outline">Ver todos los servicios</Button>
 		</div>
 
-		<div class="mx-auto mt-20 max-w-4xl">
+		<div class="max-w-content mx-auto mt-20">
 			<SectionHeading
 				title="Muévete durante el embarazo"
 				subtitle="FemmBarre Maternity son clases de barre prenatal online que doy yo, matrona e instructora de Barre."

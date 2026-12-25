@@ -35,7 +35,7 @@ const user = Astro.locals.user
 		<!-- Hero Section -->
 		<section class="bg-background relative overflow-hidden py-16 lg:py-24">
 			<div class="relative z-10 container mx-auto px-4 lg:px-8">
-				<div class="mx-auto max-w-3xl text-center">
+				<div class="max-w-content mx-auto text-center">
 					<h1
 						class="font-display text-primary mb-6 text-4xl sm:text-5xl lg:text-6xl"
 						data-animate="animate-fade-up"
@@ -68,7 +68,7 @@ const user = Astro.locals.user
 				<section class="py-8 lg:py-12">
 					<div class="container mx-auto px-4 lg:px-8">
 						<div
-							class="mx-auto max-w-4xl overflow-hidden rounded-3xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 shadow-lg"
+							class="max-w-content mx-auto overflow-hidden rounded-3xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 shadow-lg"
 							data-animate="animate-fade-up"
 							data-animate-duration="1s"
 						>
@@ -219,7 +219,7 @@ const user = Astro.locals.user
 			<div class="container mx-auto px-4 lg:px-8">
 				{
 					availableCourses.length > 0 ? (
-						<div class="mx-auto max-w-4xl space-y-8">
+						<div class="max-w-content mx-auto space-y-8">
 							{availableCourses.map((course, index) => (
 								<article
 									class="group bg-background border-accent/20 hover:border-accent/40 hover:shadow-warm relative grid overflow-hidden rounded-3xl border-2 transition-all duration-300 md:grid-cols-5"

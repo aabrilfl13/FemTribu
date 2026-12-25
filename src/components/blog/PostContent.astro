@@ -52,7 +52,7 @@ const seoData = {
 			}
 
 			<div class="relative z-10 container mx-auto px-4 py-16 lg:px-8 lg:py-24">
-				<div class="mx-auto max-w-4xl">
+				<div class="max-w-text mx-auto">
 					{/* Category & Read Time */}
 					<div
 						class="mb-6 flex flex-wrap items-center gap-3"
@@ -127,7 +127,7 @@ const seoData = {
 		>
 			<div class="container mx-auto px-4 lg:px-8">
 				<div
-					class="prose prose-lg prose-primary prose-headings:font-display prose-headings:text-primary prose-a:text-accent hover:prose-a:text-accent/80 prose-strong:text-primary prose-img:rounded-2xl mx-auto max-w-4xl"
+					class="prose prose-lg prose-primary prose-headings:font-display prose-headings:text-primary prose-a:text-accent hover:prose-a:text-accent/80 prose-strong:text-primary prose-img:rounded-2xl max-w-text mx-auto"
 				>
 					<div set:html={post.content} />
 				</div>
@@ -142,11 +142,13 @@ const seoData = {
 			data-animate-delay="0.5s"
 		>
 			<div class="container mx-auto px-4 lg:px-8">
-				<div class="bg-background mx-auto max-w-4xl rounded-3xl p-8 text-center shadow-sm lg:p-12">
+				<div
+					class="bg-background max-w-content mx-auto rounded-3xl p-8 text-center shadow-sm lg:p-12"
+				>
 					<h2 class="font-display text-primary mb-4 text-2xl lg:text-3xl">
 						¿Necesitas acompañamiento personalizado?
 					</h2>
-					<p class="text-muted-foreground mx-auto mb-8 max-w-2xl">
+					<p class="text-muted-foreground max-w-text mx-auto mb-8">
 						Si te ha resultado útil este artículo y necesitas ayuda profesional, estoy aquí para
 						acompañarte.
 					</p>
