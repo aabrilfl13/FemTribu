@@ -4,6 +4,7 @@ import InstagramIcon from "@/assets/iconos/instagram.svg"
 import TikTokIcon from "@/assets/iconos/tiktok.svg"
 import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 import Button from "@/components/ui/Button.astro"
+import { getWhatsAppUrl } from "@/data/business-info"
 
 const socials = [
 	{ label: "Instagram", href: import.meta.env.INSTRAGRAM_URL, Icon: InstagramIcon },
@@ -71,7 +72,7 @@ const socials = [
 					<span class="flex-1">Reserva tu cita</span>
 				</Button>
 				<Button
-					href={import.meta.env.WHATSAPP_COMMUNITY_URL}
+					href={getWhatsAppUrl()}
 					target="_blank"
 					rel="noopener noreferrer"
 					size="lg"
@@ -80,7 +81,7 @@ const socials = [
 					<span class="bg-cream/15 shape-organic flex size-9 shrink-0 items-center justify-center">
 						<WhatsAppIcon />
 					</span>
-					<span class="flex-1">Únete a nuestra comunidad</span>
+					<span class="flex-1">Escríbeme por WhatsApp</span>
 				</Button>
 			</div>
 
