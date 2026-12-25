@@ -52,8 +52,10 @@ const {
 } = Astro.props
 
 const siteUrl = Astro.site?.toString() || "https://femmtribu.es"
-const pageUrl = url || new URL(Astro.url.pathname, siteUrl).toString()
-const serviceImage = image || `${siteUrl}/images/og-hands-together.webp`
+const pageUrl = new URL(url || Astro.url.pathname, siteUrl).toString()
+const serviceImage = new URL(image || "/images/og-hands-together.webp", siteUrl).toString()
+// One price is an Offer; only a real range is an AggregateOffer.
+const hasRange = priceMax !== undefined && priceMax !== priceMin
 
 const serviceSchema = {
 	"@context": "https://schema.org",
@@ -137,18 +139,17 @@ const serviceSchema = {
 				],
 			}
 		: {
-				"@type": "AggregateOffer",
-				"priceCurrency": "EUR",
-				"lowPrice": priceMin,
-				"highPrice": priceMax || priceMin,
-				"price": priceMin,
-				"availability": "https://schema.org/InStock",
-				"url": pageUrl,
-				"priceValidUntil": new Date(new Date().setFullYear(new Date().getFullYear() + 1))
+				...(hasRange
+					? { "@type": "AggregateOffer", "lowPrice": priceMin, "highPrice": priceMax }
+					: { "@type": "Offer", "price": priceMin }),
+				priceCurrency: "EUR",
+				availability: "https://schema.org/InStock",
+				url: pageUrl,
+				priceValidUntil: new Date(new Date().setFullYear(new Date().getFullYear() + 1))
 					.toISOString()
 					.split("T")[0],
-				"validFrom": new Date().toISOString().split("T")[0],
-				"acceptedPaymentMethod": [
+				validFrom: new Date().toISOString().split("T")[0],
+				acceptedPaymentMethod: [
 					{ "@type": "PaymentMethod", "name": "Cash" },
 					{ "@type": "PaymentMethod", "name": "Credit Card" },
 					{ "@type": "PaymentMethod", "name": "Bank Transfer" },

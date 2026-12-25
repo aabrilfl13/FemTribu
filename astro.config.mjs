@@ -47,16 +47,18 @@ export default defineConfig({
 	integrations: [
 		sitemap({
 			filter: (page) => {
+				// No trailing slashes: `trailingSlash: "never"` emits "/privacy", not "/privacy/"
 				const excludePaths = [
-					"/newsletter/",
-					"/admin/",
-					"/cookies/",
-					"/privacy/",
-					"/blog/preview/",
-					"/perfil/",
-					"/auth/",
+					"/newsletter",
+					"/admin",
+					"/cookies",
+					"/privacy",
+					"/blog/preview",
+					"/perfil",
+					"/auth",
 				]
-				return !excludePaths.some((path) => page.includes(path))
+				const { pathname } = new URL(page)
+				return !excludePaths.some((path) => pathname === path || pathname.startsWith(`${path}/`))
 			},
 		}),
 		react(),

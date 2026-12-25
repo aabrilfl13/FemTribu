@@ -17,14 +17,7 @@ export const BUSINESS_INFO = {
 	address: {
 		locality: "Valencia",
 		region: "Comunidad Valenciana",
-		postalCode: "46000",
 		country: "ES",
-	},
-
-	// Coordenadas geográficas (centro de Valencia)
-	geo: {
-		latitude: 39.4699,
-		longitude: -0.3763,
 	},
 
 	// Redes sociales
@@ -38,7 +31,7 @@ export const BUSINESS_INFO = {
 	images: {
 		logo: "/favicon.svg",
 		ogImage: "/images/og-hands-together.webp",
-		founderPortrait: "/images/mery-portrait.jpg",
+		founderPortrait: "/images/about-me/mery-portrait.jpg",
 	},
 
 	// Información del fundador/profesional
@@ -60,6 +53,16 @@ export const BUSINESS_INFO = {
 			"Consulta Preconcepcional",
 			"Posparto",
 		],
+		/** Titulación publicada en /sobre-mi. */
+		credentials: [
+			{ name: "Grado en Enfermería", by: "Escuela de Enfermería La Fe" },
+			{
+				name: "Especialidad en Enfermería Obstétrico-Ginecológica (Matrona)",
+				by: "Hospital Can Misses de Ibiza",
+			},
+			{ name: "Máster en Lactancia Materna Avanzada", by: "IFSES" },
+			{ name: "Instructora de Barre", by: "The Barre Lab" },
+		],
 	},
 
 	// Horarios de atención
@@ -71,7 +74,7 @@ export const BUSINESS_INFO = {
 				closes: "20:00",
 			},
 		],
-		simple: "Mo-Fr 09:00-20:00", // Formato simple para Organization schema
+		simple: "Mo-Fr 08:30-20:00", // Formato simple para Organization schema
 	},
 
 	// Métodos de pago
@@ -81,28 +84,29 @@ export const BUSINESS_INFO = {
 	priceRange: "€€",
 }
 
+/** Enlace a WhatsApp, con mensaje ya escrito si se indica. */
+export function getWhatsAppUrl(message?: string) {
+	const base = `https://wa.me/${BUSINESS_INFO.phone.replace("+", "")}`
+	return message ? `${base}?text=${encodeURIComponent(message)}` : base
+}
+
 /**
  * Helper para obtener la dirección en formato Schema.org
  */
-export function getSchemaAddress(includePostalCode = false) {
-	const address: Record<string, string> = {
+export function getSchemaAddress() {
+	return {
 		"@type": "PostalAddress",
 		"addressLocality": BUSINESS_INFO.address.locality,
 		"addressRegion": BUSINESS_INFO.address.region,
 		"addressCountry": BUSINESS_INFO.address.country,
 	}
-
-	if (includePostalCode) {
-		address.postalCode = BUSINESS_INFO.address.postalCode
-	}
-
-	return address
 }
 
 /**
  * Helper para obtener URLs completas de imágenes
  */
-export function getImageUrls(siteUrl: string) {
+export function getImageUrls(site: string) {
+	const siteUrl = site.replace(/\/$/, "")
 	return {
 		logo: `${siteUrl}${BUSINESS_INFO.images.logo}`,
 		ogImage: `${siteUrl}${BUSINESS_INFO.images.ogImage}`,
