@@ -1,8 +1,12 @@
 ---
+import CalendarIcon from "@/assets/iconos/calendar.svg"
 import InstagramIcon from "@/assets/iconos/instagram.svg"
 import TikTokIcon from "@/assets/iconos/tiktok.svg"
+import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 import MobileMenuAuth from "@/components/layout/MobileMenuAuth"
+import MobileServices from "@/components/layout/MobileServices.astro"
 import Button from "@/components/ui/Button.astro"
+import { getWhatsAppUrl } from "@/data/business-info"
 
 // Define the interface for navigation items
 interface NavSubGroup {
@@ -24,6 +28,14 @@ interface Props {
 }
 
 const { navItems, user } = Astro.props
+
+const isCurrent = (href: string) => (Astro.url.pathname === href ? "page" : undefined)
+
+const socials = [
+	{ label: "WhatsApp", href: getWhatsAppUrl(), Icon: WhatsAppIcon },
+	{ label: "Instagram", href: import.meta.env.INSTRAGRAM_URL, Icon: InstagramIcon },
+	{ label: "TikTok", href: import.meta.env.TIKTOK_URL, Icon: TikTokIcon },
+]
 ---
 
 <!-- Mobile Menu Button -->
@@ -33,120 +45,101 @@ const { navItems, user } = Astro.props
 	<span class="hamburger-line"></span>
 </button>
 
-<!-- Mobile Menu -->
-<div class="mobile-menu">
-	<div class="mobile-menu-content">
-		<nav aria-label="Menu movil" class="mt-5 flex flex-1 flex-col gap-2">
-			{/* User Authentication Section - Client-side */}
-			<MobileMenuAuth client:load initialUser={user} />
-
-			{/* Main Navigation */}
-			<div class="flex flex-col gap-4">
-				{
-					navItems.map((item, index) => (
-						<div class="mobile-nav-item">
+<!-- Mobile Menu: links scroll in the middle, booking and account stay at the bottom -->
+<div class="mobile-menu bg-forest text-cream">
+	<nav
+		aria-label="Menu movil"
+		class="flex flex-1 flex-col overflow-y-auto overscroll-contain px-5 pb-4"
+	>
+		<ul class="max-w-text mx-auto my-auto w-full text-center">
+			{
+				navItems.map((item) => {
+					const linkClass =
+						"mobile-link font-display inline-flex min-h-13 items-center gap-2 text-[2rem] aria-[current=page]:text-coral-light"
+					return (
+						<li class="mobile-nav-item">
 							{item.subGroups ? (
 								<>
 									<button
-										class:list={[
-											"mobile-link mobile-dropdown-trigger flex w-full items-center justify-between gap-2",
-											{
-												"pointer-events-none cursor-not-allowed opacity-50": item.disabled,
-											},
-										]}
+										class:list={[linkClass, "mobile-dropdown-trigger pl-8"]}
 										aria-disabled={item.disabled}
 										aria-expanded="false"
 										data-main-href={item.href}
 									>
-										<span class="flex-1 text-left">{item.label}</span>
+										{item.label}
 										<svg
-											class="mobile-dropdown-arrow h-5 w-5 flex-shrink-0 transition-transform duration-300"
+											class="mobile-dropdown-arrow size-6 shrink-0 transition-transform duration-300"
 											fill="none"
 											stroke="currentColor"
 											viewBox="0 0 24 24"
-											xmlns="http://www.w3.org/2000/svg"
+											aria-hidden="true"
 										>
 											<path
 												stroke-linecap="round"
 												stroke-linejoin="round"
 												stroke-width="2"
-												d="M19 9l-7 7-7-7"
+												d="m6 9 6 6 6-6"
 											/>
 										</svg>
 									</button>
-									<div class="mobile-submenu max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-										<div class="flex flex-col gap-3 pt-2 pl-4">
-											{item.subGroups.map((group) => (
-												<div>
-													<p class="text-primary mb-1 text-sm">{group.label}</p>
-													<div class="flex flex-col gap-1">
-														{group.items.map((subItem) => (
-															<a href={subItem.href} class="mobile-link mobile-sublink text-sm">
-																{subItem.label}
-															</a>
-														))}
-													</div>
-												</div>
-											))}
-										</div>
-									</div>
+									<MobileServices item={item} />
 								</>
 							) : (
 								<a
 									href={item.href}
+									aria-current={isCurrent(item.href)}
 									class:list={[
-										"mobile-link",
-										{
-											"pointer-events-none cursor-not-allowed opacity-50": item.disabled,
-										},
+										linkClass,
+										{ "pointer-events-none cursor-not-allowed opacity-50": item.disabled },
 									]}
 									aria-disabled={item.disabled}
 								>
 									{item.label}
 								</a>
 							)}
-						</div>
-					))
-				}
-				<div class="mt-6 flex w-full flex-col gap-4">
-					<Button
-						id="newsletter-modal-mobile-trigger"
-						class="border-terracotta text-terracotta hover:bg-terracotta/10 inline-flex w-full items-center justify-center rounded-full border-1 bg-transparent px-6 py-3 font-medium transition-all duration-300 hover:scale-105"
-					>
-						Únete a la newsletter
-					</Button>
-					<a
-						href={import.meta.env.CALENDLY_URL}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="bg-accent text-accent-foreground hover:bg-accent/90 inline-flex w-full items-center justify-center rounded-full px-6 py-3 font-medium transition-colors duration-300"
-					>
-						Reserva una llamada gratuita
-					</a>
+						</li>
+					)
+				})
+			}
+		</ul>
+	</nav>
+
+	<div class="border-cream/20 border-t">
+		<div class="max-w-text mx-auto px-5 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+			<Button
+				href={import.meta.env.CALENDLY_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				size="lg"
+				class="bg-cream text-forest w-full hover:bg-white"
+			>
+				<CalendarIcon aria-hidden="true" />
+				Reserva una llamada gratuita
+			</Button>
+			<div class="mt-2 flex items-center justify-between gap-2">
+				<button
+					id="newsletter-modal-mobile-trigger"
+					class="min-h-11 text-left underline underline-offset-4"
+				>
+					Únete a la newsletter
+				</button>
+				<div class="-mr-2.5 flex">
+					{
+						socials.map(({ label, href, Icon }) => (
+							<a
+								href={href}
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={label}
+								class="flex size-11 items-center justify-center [&_svg]:size-6"
+							>
+								<Icon aria-hidden="true" />
+							</a>
+						))
+					}
 				</div>
 			</div>
-		</nav>
-
-		<!-- Social Links in Mobile Menu -->
-		<div class="mobile-social">
-			<a
-				href={import.meta.env.INSTRAGRAM_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="mobile-social-link"
-				aria-label="Instagram"
-			>
-				<InstagramIcon />
-			</a>
-			<a
-				href={import.meta.env.TIKTOK_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="mobile-social-link"
-				aria-label="TikTok"
-			>
-				<TikTokIcon />
-			</a>
+			<MobileMenuAuth client:load initialUser={user} />
 		</div>
 	</div>
 </div>
@@ -180,10 +173,14 @@ const { navItems, user } = Astro.props
 		box-shadow: var(--hamburger-shadow, 0 2px 4px rgba(55, 68, 58, 0.2));
 	}
 
-	/* The open menu is light, whatever the page behind it */
+	/* The open menu is dark green: logo and close icon turn cream */
 	.mobile-menu-button.active .hamburger-line {
-		background: #37443a;
+		background: #fff5eb;
 		box-shadow: none;
+	}
+
+	:global(#main-nav:has(.mobile-menu.active) a[href="/"] > *) {
+		filter: brightness(0) invert(1);
 	}
 
 	/* Mobile menu button animation */
@@ -201,257 +198,43 @@ const { navItems, user } = Astro.props
 	}
 
 	/* Mobile Menu */
-	.mobile-menu {
+	:global(.mobile-menu) {
 		position: fixed;
 		top: 0;
 		right: -100%;
+		display: flex;
+		flex-direction: column;
 		width: 100%;
-		max-width: 400px;
 		height: 100dvh;
-		background: linear-gradient(135deg, #fff5eb 0%, #d5a18e 100%);
+		/* Clears the logo and the close button, which stay on top */
+		padding-top: 88px;
 		/* hidden keeps the closed menu out of the tab order */
 		visibility: hidden;
 		transition:
 			right 0.4s cubic-bezier(0.4, 0, 0.2, 1),
 			visibility 0.4s;
 		z-index: 1000;
-		box-shadow: -10px 0 50px rgba(55, 68, 58, 0.2);
-		overflow-y: auto;
-		overflow-x: hidden;
 	}
 
-	.mobile-menu.active {
+	:global(.mobile-menu.active) {
 		right: 0;
 		visibility: visible;
 	}
 
-	.mobile-menu-content {
-		padding: 100px 40px 40px;
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-
-	.mobile-link {
-		font-family: var(--font-display);
-		font-size: 1.8rem;
-		color: #37443a;
-		text-decoration: none;
-		padding: 15px 0;
-		transition: all 0.3s ease;
-		position: relative;
-		border-bottom: 1px solid rgba(55, 68, 58, 0.1);
-		display: block;
-	}
-
-	.mobile-link::before {
-		content: "";
-		position: absolute;
-		left: -20px;
-		top: 50%;
-		transform: translateY(-50%);
-		width: 0;
-		height: 2px;
-		background: linear-gradient(90deg, #cb6e5f 0%, #d5a18e 100%);
-		transition: width 0.3s ease;
-	}
-
-	.mobile-link:hover {
-		color: #cb6e5f;
-		transform: translateX(10px);
-	}
-
-	.mobile-link:hover::before {
-		width: 40px;
-	}
-
-	.mobile-dropdown-trigger {
-		background: none;
-		border: none;
-		text-align: left;
-		cursor: pointer;
-		display: flex !important;
-	}
-
-	.mobile-dropdown-trigger.active .mobile-dropdown-arrow {
-		transform: rotate(180deg);
-	}
-
-	.mobile-submenu {
+	:global(.mobile-submenu) {
 		visibility: hidden;
 		transition:
 			max-height 0.3s ease-in-out,
 			visibility 0.3s;
 	}
 
-	.mobile-submenu.active {
+	:global(.mobile-submenu.active) {
 		visibility: visible;
-		max-height: 800px;
-	}
-
-	.mobile-sublink {
-		font-size: 1.1rem;
-		padding: 10px 0;
-		opacity: 0.9;
-	}
-
-	.mobile-sublink:hover {
-		opacity: 1;
-	}
-
-	/* Mobile Auth Section */
-	.mobile-auth-section {
-		padding-bottom: 32px;
-		margin-bottom: 24px;
-	}
-
-	.mobile-auth-link {
-		text-decoration: none;
-		transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-		border: none;
-		position: relative;
-		display: flex;
-		align-items: center;
-	}
-
-	.mobile-auth-link::before {
-		display: none !important;
-	}
-
-	/* Logged-in user links */
-	.mobile-auth-link:not([href*="login"]):not([href*="register"]):hover {
-		color: #cb6e5f;
-		transform: translateX(8px);
-	}
-
-	.mobile-auth-link:not([href*="login"]):not([href*="register"]):hover svg {
-		color: #cb6e5f;
-	}
-
-	/* Login/Register button links - keep existing hover behavior */
-	.mobile-auth-link[href*="login"]:hover,
-	.mobile-auth-link[href*="register"]:hover {
-		transform: none;
-	}
-
-	/* Add subtle separator between links */
-	.mobile-auth-section a[href="/perfil"],
-	.mobile-auth-section a[href="/perfil#courses"] {
-		border-bottom: 1px solid rgba(55, 68, 58, 0.08);
-	}
-
-	/* Mobile Social Links */
-	.mobile-social {
-		display: flex;
-		gap: 20px;
-		margin-top: 40px;
-		padding-top: 30px;
-		border-top: 2px solid rgba(55, 68, 58, 0.1);
-	}
-
-	.mobile-social-link {
-		width: 50px;
-		height: 50px;
-		border-radius: 50%;
-		background: rgba(255, 255, 255, 0.5);
-		backdrop-filter: blur(10px);
-		border: 2px solid rgba(203, 110, 95, 0.2);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		color: #37443a;
-		transition: all 0.3s ease;
-		text-decoration: none;
-	}
-
-	.mobile-social-link svg {
-		width: 24px;
-		height: 24px;
-	}
-
-	.mobile-social-link:hover {
-		background: rgba(203, 110, 95, 0.9);
-		color: white;
-		transform: translateY(-3px);
-		box-shadow: 0 8px 20px rgba(203, 110, 95, 0.3);
 	}
 
 	@media (max-width: 1024px) {
 		.mobile-menu-button {
 			display: flex;
-		}
-		.mobile-menu {
-			max-width: 100%;
-		}
-
-		.mobile-menu-content {
-			padding: 80px 30px 40px;
-		}
-
-		.mobile-link {
-			font-size: 1.5rem;
-		}
-
-		.mobile-auth-section {
-			padding-bottom: 28px;
-			margin-bottom: 20px;
-		}
-	}
-
-	@media (max-width: 480px) {
-		.mobile-menu-content {
-			padding: 70px 20px 30px;
-		}
-
-		.mobile-link {
-			font-size: 1.3rem;
-			padding: 12px 0;
-		}
-
-		.mobile-auth-section {
-			padding-bottom: 24px;
-			margin-bottom: 16px;
-		}
-
-		.mobile-auth-section .font-display {
-			font-size: 1rem;
-		}
-
-		.mobile-social-link {
-			width: 45px;
-			height: 45px;
-		}
-
-		.mobile-social-link svg {
-			width: 22px;
-			height: 22px;
-		}
-	}
-
-	/* Decorative elements */
-	.mobile-menu::after {
-		content: "";
-		position: absolute;
-		top: -100px;
-		right: -100px;
-		width: 300px;
-		height: 300px;
-		background: radial-gradient(circle, rgba(203, 110, 95, 0.1) 0%, transparent 70%);
-		border-radius: 50%;
-		pointer-events: none;
-		animation: float 20s ease-in-out infinite;
-	}
-
-	@keyframes float {
-		0%,
-		100% {
-			transform: translate(0, 0) rotate(0deg);
-		}
-		33% {
-			transform: translate(20px, -20px) rotate(120deg);
-		}
-		66% {
-			transform: translate(-10px, 10px) rotate(240deg);
 		}
 	}
 </style>

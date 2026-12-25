@@ -209,8 +209,8 @@ const navItems = [
 		const handleScroll = () => {
 			const currentScroll = window.pageYOffset
 
-			// Add scrolled class for background
-			if (forceScrolled || currentScroll > 100) {
+			// Add scrolled class for background; the open mobile menu also needs the logo
+			if (forceScrolled || currentScroll > 100 || mobileMenu?.classList.contains("active")) {
 				nav.classList.add("scrolled")
 			} else {
 				nav.classList.remove("scrolled")
@@ -229,6 +229,7 @@ const navItems = [
 				} else {
 					document.body.style.overflow = ""
 				}
+				handleScroll()
 			}
 
 			const closeMobileMenu = () => {
@@ -236,6 +237,7 @@ const navItems = [
 				mobileMenu.classList.remove("active")
 				mobileMenuButton.setAttribute("aria-expanded", "false")
 				document.body.style.overflow = ""
+				handleScroll()
 			}
 
 			mobileMenuButton.addEventListener("click", toggleMobileMenu)

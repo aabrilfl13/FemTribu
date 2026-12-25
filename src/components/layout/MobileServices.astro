@@ -1,0 +1,46 @@
+---
+/** Folded list of services inside the mobile menu, grouped by moment. */
+interface Group {
+	label: string
+	items: { label: string; href: string }[]
+}
+
+interface Props {
+	item: { href: string; subGroups?: Group[] }
+}
+
+const { item } = Astro.props
+
+const isCurrent = (href: string) => (Astro.url.pathname === href ? "page" : undefined)
+---
+
+<div class="mobile-submenu max-h-0 overflow-hidden">
+	<div class="text-forest-dark mb-4 rounded-2xl bg-[#f7e3d6] px-4 pt-4 pb-2 text-left">
+		<div class="grid grid-cols-2 gap-x-4 gap-y-3">
+			{
+				item.subGroups?.map((group) => (
+					<div>
+						<p class="font-display font-semibold">{group.label}</p>
+						{group.items
+							.filter((subItem) => subItem.href !== item.href)
+							.map((subItem) => (
+								<a
+									href={subItem.href}
+									aria-current={isCurrent(subItem.href)}
+									class="mobile-link aria-[current=page]:text-accent flex min-h-11 items-center leading-tight"
+								>
+									{subItem.label}
+								</a>
+							))}
+					</div>
+				))
+			}
+		</div>
+		<a
+			href={item.href}
+			class="mobile-link border-forest/15 text-accent mt-2 flex min-h-12 items-center border-t underline underline-offset-4"
+		>
+			Ver todos los servicios
+		</a>
+	</div>
+</div>
