@@ -2,75 +2,61 @@
 import CalendarIcon from "@/assets/iconos/calendar.svg"
 import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 import Button from "@/components/ui/Button.astro"
+import { getWhatsAppUrl } from "@/data/business-info"
 
 interface Props {
 	serviceName?: string
 }
 
 const { serviceName = "los servicios" } = Astro.props
-const phoneNumber = import.meta.env.WHATSAPP_NUMBER
 ---
 
-<section class="bg-muted/30 py-16 lg:py-24">
-	<div class="container mx-auto px-4 lg:px-8">
-		<div class="mx-auto max-w-4xl text-center">
-			<h2
-				class="font-display text-primary mb-6 text-3xl lg:text-4xl"
-				data-animate="animate-fade-up"
-				data-animate-duration="1s"
-			>
-				¿Tienes dudas sobre qué pack elegir?
-			</h2>
-			<p
-				class="text-muted-foreground mb-8 text-lg"
-				data-animate="animate-fade-up"
-				data-animate-duration="1s"
-				data-animate-delay="0.1s"
-			>
-				Reserva una llamada gratuita de 15 minutos y te ayudo a elegir el acompañamiento que mejor
-				se adapte a tu situación.
+<section class="bg-coral-light text-forest-dark relative overflow-hidden py-16 lg:py-24">
+	<span class="bg-organic-cells pointer-events-none absolute inset-0 opacity-20" aria-hidden="true"
+	></span>
+	<div
+		class="relative container mx-auto grid max-w-5xl items-center gap-10 px-4 md:grid-cols-[auto_1fr] lg:gap-16 lg:px-8"
+	>
+		<img
+			src="/images/about-me/maria-belenguer-640.webp"
+			alt="María Belenguer, matrona de Femm tribu"
+			width="640"
+			height="640"
+			loading="lazy"
+			class="shape-organic mx-auto h-48 w-48 object-cover lg:h-64 lg:w-64"
+		/>
+		<div class="text-center md:text-left">
+			<h2 class="font-display text-3xl text-balance lg:text-4xl">¿No sabes por dónde empezar?</h2>
+			<p class="mt-4 max-w-xl text-lg leading-relaxed text-pretty">
+				Reserva una llamada gratuita de 15 minutos. Me cuentas en qué momento estás y te ayudo a
+				elegir lo que mejor te encaja.
 			</p>
-			<div class="flex flex-col justify-center gap-4 sm:flex-row">
+			<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
 				<Button
 					href={import.meta.env.CALENDLY_URL}
 					target="_blank"
 					rel="noopener noreferrer"
-					variant="organic"
-					data-modal-action="close"
-					data-animate="animate-fade-up"
-					data-animate-duration="1s"
-					data-animate-delay="0.2s"
+					variant="hero"
+					size="lg"
 				>
-					<CalendarIcon class="h-5 w-5" />
-					Concertar una cita gratuita
+					<CalendarIcon />
+					Reserva una llamada gratuita
 				</Button>
 				<Button
-					id="whatsapp-service-btn"
-					variant="secondary"
-					data-service-name={serviceName}
+					href={getWhatsAppUrl(
+						`Hola! Me interesa saber más sobre *${serviceName}* de *Femm tribu*.`
+					)}
+					target="_blank"
+					rel="noopener noreferrer"
+					variant="outline"
+					size="lg"
+					data-whatsapp-inquiry={serviceName}
 					data-cta-position="additional_info"
-					data-animate="animate-fade-up"
-					data-animate-duration="1s"
-					data-animate-delay="0.3s"
 				>
-					<WhatsAppIcon class="h-5 w-5" />
-					Contactar por WhatsApp
+					<WhatsAppIcon />
+					Escríbeme por WhatsApp
 				</Button>
 			</div>
 		</div>
 	</div>
 </section>
-
-<script define:vars={{ phoneNumber }}>
-	document.addEventListener("DOMContentLoaded", () => {
-		const whatsappBtn = document.getElementById("whatsapp-service-btn")
-
-		whatsappBtn?.addEventListener("click", () => {
-			const serviceName = whatsappBtn.dataset.serviceName || "los servicios"
-			const message = encodeURIComponent(
-				`Hola! Me interesa saber más sobre *${serviceName}* de *Femm tribu*.`
-			)
-			window.open(`https://wa.me/34${phoneNumber}?text=${message}`, "_blank")
-		})
-	})
-</script>

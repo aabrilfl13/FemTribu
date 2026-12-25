@@ -1,6 +1,7 @@
 ---
 import Button from "@/components/ui/Button.astro"
 import ServiceDetail from "@/components/ui/ServiceDetail.astro"
+import { getWhatsAppUrl } from "@/data/business-info"
 import { SERVICES } from "@/data/services"
 
 export const prerender = true
@@ -9,9 +10,9 @@ const service = SERVICES.preparacionParto
 const motif = "/images/icons/illustrations/ilustracion-negro_07.svg"
 
 const aboutBody = [
-	"La sesión de dudas sobre embarazo y parto es una consulta individual con matrona para resolver todo lo que te preocupa de esta etapa, basada en evidencia científica y adaptada a tus necesidades. Te ayudo a entender lo que estás viviendo y a tomar decisiones informadas con tranquilidad.",
-	"Hablamos de los cambios del embarazo, de cómo es el parto y sus fases, de cómo elaborar tu plan de parto, de las intervenciones médicas más habituales y de cómo gestionar el miedo al parto. También preparamos el posparto inmediato y el inicio de la lactancia, para que llegues con confianza al gran día.",
-	"La sesión dura 60 minutos y puedes hacerla online o presencial en Valencia. Y si prefieres prepararte junto a otras familias, también ofrecemos un programa grupal de preparación al parto.",
+	"Es una consulta individual con matrona para hablar de todo lo que te preocupa del embarazo y del parto. Me baso en la evidencia científica y la adapto a lo que tú necesitas.",
+	"Vemos los cambios del embarazo, las fases del parto, cómo escribir tu plan de parto y las intervenciones médicas más habituales. Si tienes miedo al parto, también lo trabajamos. Y dejamos preparados los primeros días de posparto y el inicio de la lactancia.",
+	"La sesión dura 60 minutos y puedes hacerla online o en Valencia. Si prefieres prepararte con otras familias, también hay un programa grupal.",
 ]
 
 const work = [
@@ -79,10 +80,10 @@ const related = [
 	serviceName="Preparación al Parto"
 	color="coral"
 	motif={motif}
-	eyebrow="Sesión de dudas basada en evidencia"
-	h1Accent="Preparación al Parto"
-	h1Tail="en Valencia y Online"
-	intro="Resolvemos tus dudas sobre embarazo, parto y posparto con información basada en evidencia y acompañamiento emocional, para que vivas tu parto con confianza y tomes decisiones informadas."
+	image="/images/embarazo-1000.webp"
+	imageAlt="Mujer embarazada con las manos sobre su barriga"
+	h1="Preparación al parto en Valencia y online"
+	intro="En una sesión individual resolvemos tus dudas sobre el embarazo, el parto y el posparto. Te explico qué opciones tienes y qué dice la evidencia, para que decidas con calma."
 	aboutTitle="¿Qué es la sesión de dudas de embarazo y parto?"
 	aboutBody={aboutBody}
 	work={work}
@@ -93,19 +94,23 @@ const related = [
 >
 	{/* Group-programme banner (PDF: route to WhatsApp for availability) */}
 	<div
-		class="border-coral/30 bg-coral/10 flex flex-col gap-4 rounded-3xl border-2 border-dashed p-6 sm:flex-row sm:items-center sm:justify-between"
+		class="bg-coral-light/20 flex flex-col gap-5 rounded-3xl p-7 sm:flex-row sm:items-center sm:justify-between"
 	>
 		<div>
-			<p class="font-display text-primary text-lg">¿Prefieres preparación al parto en grupo?</p>
-			<p class="text-muted-foreground text-sm">
+			<h2 class="font-display text-primary text-2xl">¿Prefieres preparación al parto en grupo?</h2>
+			<p class="text-muted-foreground mt-2">
 				Organizamos un programa grupal de preparación al parto. Consulta disponibilidad por
 				WhatsApp.
 			</p>
 		</div>
 		<Button
+			href={getWhatsAppUrl(
+				"Hola! Me interesa saber sobre *Programa grupal de preparación al parto* de *Femm tribu*."
+			)}
+			target="_blank"
+			rel="noopener noreferrer"
 			variant="hero"
-			size="sm"
-			class="shrink-0 rounded-full"
+			class="shrink-0"
 			data-whatsapp-inquiry="Programa grupal de preparación al parto"
 			data-cta-position="extra"
 		>

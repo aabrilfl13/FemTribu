@@ -1,4 +1,5 @@
 ---
+import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 import SectionFunnel from "@/components/analytics/SectionFunnel.astro"
 import FAQ from "@/components/FAQ.astro"
 import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema.astro"
@@ -8,7 +9,11 @@ import ServiceSchema from "@/components/schema/ServiceSchema.astro"
 import AdditionalInfo from "@/components/sections/cta/AdditionalInfo.astro"
 import Testimonials from "@/components/sections/Testimonials.astro"
 import Button from "@/components/ui/Button.astro"
+import FeatureList from "@/components/ui/FeatureList.astro"
 import FloatingReserve from "@/components/ui/FloatingReserve.astro"
+import MariaNote from "@/components/ui/MariaNote.astro"
+import WhatsAppActions from "@/components/ui/WhatsAppActions.astro"
+import { getWhatsAppUrl } from "@/data/business-info"
 import { ADDON_SERVICES } from "@/data/services"
 import Layout from "@/layouts/Layout.astro"
 import { getAssetUrl } from "@/services/directus"
@@ -26,23 +31,25 @@ const seoData = {
 	type: "website" as const,
 }
 
-const phoneNumber = import.meta.env.WHATSAPP_NUMBER
+const reserveUrl = getWhatsAppUrl(
+	`Hola! Me interesa reservar el servicio de *${service.name}* de *Femm tribu*.`
+)
 
 const whyReasons = [
 	{
-		icon: "🛡️",
+		icon: "11",
 		title: "Máxima seguridad",
 		description:
 			"Una matrona es un profesional sanitario titulado. Conoce los tejidos, las técnicas de asepsia y cómo actuar ante cualquier reacción. No es comparable a una farmacia.",
 	},
 	{
-		icon: "✨",
+		icon: "15",
 		title: "Higiene certificada",
 		description:
 			"Trabajamos con material estéril de un solo uso. El entorno cumple los estándares sanitarios exigidos a una consulta médica, lo que minimiza el riesgo de infección.",
 	},
 	{
-		icon: "🤍",
+		icon: "06",
 		title: "Tranquilidad para ti",
 		description:
 			"Recibirás instrucciones claras y detalladas de cuidado posterior. Y si tienes cualquier duda en los días siguientes, puedes consultarnos sin problema.",
@@ -114,270 +121,119 @@ const faqs = [
 	/>
 	<FAQSchema faqs={faqs} />
 
-	<main id="main-content" class="pt-21">
+	<main id="main-content">
 		{/* ── Hero ── */}
-		<section class="container mx-auto mt-16 mb-8 px-4 lg:mb-12 lg:px-8" data-funnel-section="hero">
-			<div class="mx-auto max-w-3xl text-center">
-				<div class="mb-4 flex flex-wrap items-center justify-center gap-2">
-					<a
-						href="/servicios"
-						class="text-muted-foreground hover:text-accent flex items-center gap-1 text-sm transition-colors"
+		<section class="bg-coral-light/20 pt-28 pb-14 lg:pt-36 lg:pb-20" data-funnel-section="hero">
+			<div
+				class="container mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:px-8"
+			>
+				<div>
+					<h1 class="font-display text-primary text-4xl text-balance sm:text-5xl xl:text-6xl">
+						Pendientes para bebés en Valencia
+					</h1>
+					<p
+						class="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed text-pretty lg:text-xl"
 					>
-						Servicios
-						<svg
-							class="h-3 w-3"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-						>
-							<polyline points="9 18 15 12 9 6"></polyline>
-						</svg>
-					</a>
-					<span
-						class="bg-coral-light/30 text-primary inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm"
-					>
-						Servicio puntual
-					</span>
-				</div>
-				<h1
-					class="font-display text-primary mb-6 text-4xl sm:text-5xl lg:text-6xl"
-					data-animate="animate-fade-up"
-					data-animate-duration="1s"
-				>
-					Pendientes para bebés
-					<span class="text-accent block lg:inline"> en Valencia</span>
-				</h1>
-				<p
-					class="text-muted-foreground mx-auto max-w-2xl text-lg lg:text-xl"
-					data-animate="animate-fade-up"
-					data-animate-duration="1s"
-					data-animate-delay="0.1s"
-				>
-					Colocación de pendientes para bebés realizada por <strong
-						class="text-primary font-semibold">matrona profesional</strong
-					>. Materiales hipoalergénicos, entorno sanitario e instrucciones de cuidado incluidas.
-				</p>
-
-				{/* Key stats */}
-				<div
-					class="mt-10 flex flex-wrap justify-center gap-6"
-					data-animate="animate-fade-up"
-					data-animate-duration="1s"
-					data-animate-delay="0.2s"
-				>
-					<div class="text-center">
-						<p class="font-display text-accent text-3xl">{service.price}€</p>
-						<p class="text-muted-foreground mt-1 text-xs">precio fijo</p>
-					</div>
-					<div class="border-border/40 border-l"></div>
-					<div class="text-center">
-						<p class="font-display text-primary text-3xl">Valencia</p>
-						<p class="text-muted-foreground mt-1 text-xs">presencial</p>
-					</div>
-				</div>
-
-				<div
-					class="mt-8 flex flex-wrap justify-center gap-3"
-					data-animate="animate-fade-up"
-					data-animate-duration="1s"
-					data-animate-delay="0.3s"
-					data-reserve-cta
-				>
-					<Button id="reserve-hero-btn" variant="hero" size="lg" data-service-name={service.name}>
-						Reservar cita
-						<svg
-							class="ml-1 h-4 w-4"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"
-							></polyline></svg
-						>
-					</Button>
-				</div>
-			</div>
-		</section>
-
-		{/* ── Por qué con una matrona ── */}
-		<section class="bg-coral-light/10 py-16 lg:py-20" data-funnel-section="why_reasons">
-			<div class="container mx-auto px-4 lg:px-8">
-				<div class="mb-10 text-center" data-animate="animate-fade-up" data-animate-duration="1s">
-					<h2 class="font-display text-primary mb-3 text-3xl lg:text-4xl">
-						¿Por qué elegir una matrona?
-					</h2>
-					<p class="text-muted-foreground mx-auto max-w-xl text-base lg:text-lg">
-						No es lo mismo que en una farmacia. Una matrona aporta formación sanitaria, higiene
-						certificada y acompañamiento antes y después.
+						Los pone una matrona, con materiales hipoalergénicos y en un entorno sanitario. Te
+						llevas por escrito cómo cuidarlos en casa.
 					</p>
+					<div class="mt-8" data-reserve-cta>
+						<Button
+							href={reserveUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							variant="hero"
+							size="lg"
+							data-service-name={service.name}
+							data-cta-position="hero"
+						>
+							<WhatsAppIcon />
+							Reservar cita · {service.price}€
+						</Button>
+						<p class="text-muted-foreground mt-3">Precio único, todo incluido.</p>
+					</div>
 				</div>
-
-				<div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-3">
-					{
-						whyReasons.map((reason, index) => (
-							<div
-								class="bg-background border-border/50 hover:border-accent/30 hover:shadow-elegant rounded-2xl border p-6 transition-all duration-300"
-								data-animate="animate-fade-up"
-								data-animate-duration="1s"
-								data-animate-delay={`${index * 80}ms`}
-							>
-								<div class="bg-accent/10 mb-4 flex h-12 w-12 items-center justify-center rounded-xl text-2xl">
-									{reason.icon}
-								</div>
-								<h3 class="font-display text-primary mb-2 text-lg">{reason.title}</h3>
-								<p class="text-muted-foreground text-sm leading-relaxed">{reason.description}</p>
-							</div>
-						))
-					}
-				</div>
+				<img
+					src={heroImageUrl}
+					alt="Colocación de pendientes para bebés por matrona profesional en Valencia"
+					class="aspect-[4/3] w-full rounded-3xl object-cover lg:aspect-square"
+					fetchpriority="high"
+				/>
 			</div>
 		</section>
 
 		{/* ── Service detail ── */}
-		<section class="py-16 lg:py-24" data-funnel-section="detail_price">
-			<div class="container mx-auto px-4 lg:px-8">
-				<div class="mx-auto flex max-w-5xl flex-col items-center gap-10 lg:flex-row lg:gap-16">
-					{/* Price card */}
-					<div class="w-full lg:w-5/12">
-						<div class="relative overflow-hidden rounded-3xl">
-							<img
-								src={heroImageUrl}
-								alt="Colocación de pendientes para bebés por matrona profesional en Valencia"
-								loading="lazy"
-								class="h-72 w-full object-cover object-[center_90%] lg:h-full lg:min-h-[480px] lg:object-center"
-							/>
-							<div
-								class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"
-							>
-							</div>
-							<div class="absolute right-0 bottom-0 left-0 p-6 text-center">
-								<p class="mb-1 text-sm text-white/70">Precio del servicio</p>
-								<p class="font-display mb-1 text-5xl text-white">{service.price}€</p>
-								<p class="text-sm text-white/70">precio único, todo incluido</p>
-							</div>
-						</div>
-						<div class="border-border/30 mt-4 border-t pt-4">
-							<ul class="space-y-2">
-								{
-									service.features.map((feature: string) => (
-										<li class="flex items-start gap-3">
-											<div class="bg-accent/15 mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full">
-												<svg
-													class="text-accent h-3 w-3"
-													viewBox="0 0 24 24"
-													fill="none"
-													stroke="currentColor"
-													stroke-width="3"
-													stroke-linecap="round"
-													stroke-linejoin="round"
-												>
-													<polyline points="20 6 9 17 4 12" />
-												</svg>
-											</div>
-											<span class="text-muted-foreground text-sm">{feature}</span>
-										</li>
-									))
-								}
-								<li class="flex items-start gap-3">
-									<div
-										class="bg-accent/15 mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full"
-									>
-										<svg
-											class="text-accent h-3 w-3"
-											viewBox="0 0 24 24"
-											fill="none"
-											stroke="currentColor"
-											stroke-width="3"
-											stroke-linecap="round"
-											stroke-linejoin="round"
-										>
-											<polyline points="20 6 9 17 4 12"></polyline>
-										</svg>
-									</div>
-									<span class="text-muted-foreground text-sm"
-										>PDF con instrucciones de cuidado posterior</span
-									>
-								</li>
-							</ul>
-						</div>
-					</div>
+		<div
+			class="container mx-auto grid max-w-6xl items-start gap-12 px-4 py-16 lg:grid-cols-[1fr_22rem] lg:gap-20 lg:px-8 lg:py-24"
+		>
+			<section class="max-w-[68ch]" data-funnel-section="why_reasons">
+				<h2 class="font-display text-primary text-3xl text-balance lg:text-4xl">
+					¿Por qué elegir una matrona?
+				</h2>
+				<p class="text-muted-foreground mt-4 text-lg leading-relaxed text-pretty">
+					Sabemos lo importante que es para ti que este momento sea seguro y tranquilo. Una matrona
+					aporta formación sanitaria, higiene y acompañamiento antes y después. Si te preocupa que
+					le duela, lo cuento en <a
+						href="/blog/duele-puesta-pendientes-bebe-donde-hacerlo"
+						class="text-accent underline underline-offset-4">este artículo</a
+					>.
+				</p>
+				<ul class="divide-forest/20 border-forest/20 mt-8 divide-y border-y">
+					{
+						whyReasons.map((reason) => (
+							<li class="flex gap-5 py-6">
+								<span
+									class="mask-motif text-accent h-12 w-12 flex-shrink-0"
+									style={`--motif:url('/images/icons/illustrations/ilustracion-negro_${reason.icon}.svg')`}
+									aria-hidden="true"
+								/>
+								<div>
+									<h3 class="font-display text-primary text-xl">{reason.title}</h3>
+									<p class="text-muted-foreground mt-2 leading-relaxed text-pretty">
+										{reason.description}
+									</p>
+								</div>
+							</li>
+						))
+					}
+				</ul>
 
-					{/* Content */}
-					<div class="w-full lg:w-7/12">
-						<p class="text-accent mb-4 text-sm font-medium tracking-wider uppercase">
-							Colocación de pendientes · Valencia
-						</p>
-						<h2 class="font-display text-primary mb-6 text-3xl lg:text-4xl">
-							¿Buscas un profesional sanitario para los pendientes de tu bebé?
-						</h2>
-						<div class="text-muted-foreground mb-8 space-y-4 text-base leading-relaxed lg:text-lg">
-							<p>
-								Sabemos lo importante que es para ti que este momento sea seguro y tranquilo. Por
-								eso, nuestro servicio de colocación de pendientes está realizado por una
-								<strong class="text-primary font-medium">matrona profesional</strong>, en un entorno
-								higiénico y con materiales hipoalergénicos certificados.
-							</p>
-							<p>
-								A diferencia de una farmacia, trabajamos con <strong
-									class="text-primary font-medium">material estéril de un solo uso</strong
-								> y seguimos los protocolos de asepsia propios de una consulta sanitaria. Tu bebé estará
-								en las mejores manos.
-							</p>
-						</div>
+				<h2 class="font-display text-primary mt-14 mb-5 text-2xl text-balance lg:text-3xl">
+					Es para ti si...
+				</h2>
+				<FeatureList items={indicators} marker="check" color="accent" class="space-y-4 text-lg" />
+			</section>
 
-						{/* Es para ti si... */}
-						<div class="mb-8">
-							<p class="text-primary mb-4 text-sm font-semibold tracking-wider uppercase">
-								Es para ti si...
-							</p>
-							<ul class="space-y-3">
-								{
-									indicators.map((indicator) => (
-										<li class="flex items-start gap-3">
-											<div class="bg-accent/15 mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full">
-												<svg
-													class="text-accent h-3 w-3"
-													viewBox="0 0 24 24"
-													fill="none"
-													stroke="currentColor"
-													stroke-width="3"
-													stroke-linecap="round"
-													stroke-linejoin="round"
-												>
-													<polyline points="20 6 9 17 4 12" />
-												</svg>
-											</div>
-											<span class="text-muted-foreground text-sm lg:text-base">{indicator}</span>
-										</li>
-									))
-								}
-							</ul>
-						</div>
-
-						<div data-reserve-cta>
-							<Button
-								id="reserve-detail-btn"
-								variant="hero"
-								size="lg"
-								data-service-name={service.name}
-							>
-								Reservar cita por WhatsApp
-								<svg
-									class="ml-1 h-4 w-4"
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"
-									></polyline></svg
-								>
-							</Button>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
+			<aside
+				data-reserve-cta
+				data-funnel-section="detail_price"
+				class="bg-coral-light/25 rounded-3xl p-7 lg:sticky lg:top-28"
+			>
+				<h2 class="font-display text-primary text-2xl text-balance">{service.name}</h2>
+				<p class="font-display text-primary mt-4 text-5xl">{service.price}€</p>
+				<p class="text-muted-foreground mt-2">Presencial en Valencia</p>
+				<FeatureList
+					items={[...service.features, "PDF con instrucciones de cuidado posterior"]}
+					marker="check"
+					color="accent"
+					class="mt-6 space-y-3"
+				/>
+				<Button
+					href={reserveUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					variant="hero"
+					size="lg"
+					class="mt-7 w-full"
+					data-service-name={service.name}
+					data-cta-position="detail"
+				>
+					<WhatsAppIcon />
+					Reservar cita
+				</Button>
+				<MariaNote class="border-forest/20 mt-7 border-t pt-6" />
+			</aside>
+		</div>
 
 		<Testimonials serviceId={service.id} title="Lo que cuentan otras familias" />
 
@@ -389,43 +245,12 @@ const faqs = [
 			/>
 		</div>
 
-		{/* ── Divider ── */}
-		<div class="container mx-auto px-4 lg:px-8">
-			<div class="border-border/30 mx-auto max-w-xs border-t"></div>
-		</div>
-
 		<div data-funnel-section="additional_info">
 			<AdditionalInfo serviceName="Pendientes para Bebés" />
 		</div>
 	</main>
 
 	<FloatingReserve serviceName={service.name} priceLabel={`${service.price}€`} caption="Valencia" />
+	<WhatsAppActions />
 	<SectionFunnel />
 </Layout>
-
-<script define:vars={{ phoneNumber, serviceName: service.name }}>
-	document.addEventListener("DOMContentLoaded", () => {
-		const heroBtn = document.getElementById("reserve-hero-btn")
-		const detailBtn = document.getElementById("reserve-detail-btn")
-		const floatingBtn = document.querySelector("#floating-reserve button")
-
-		const handleReserve = (ctaPosition) => {
-			if (typeof window.gtag === "function") {
-				window.gtag("event", "cta_click", {
-					cta_type: "reservar",
-					cta_label: serviceName,
-					cta_position: ctaPosition,
-					page: window.location.pathname,
-				})
-			}
-			const message = encodeURIComponent(
-				`Hola! Me interesa reservar el servicio de *${serviceName}* de *Femm tribu*.`
-			)
-			window.open(`https://wa.me/34${phoneNumber}?text=${message}`, "_blank")
-		}
-
-		heroBtn?.addEventListener("click", () => handleReserve("hero"))
-		detailBtn?.addEventListener("click", () => handleReserve("detail"))
-		floatingBtn?.addEventListener("click", () => handleReserve("floating"))
-	})
-</script>
