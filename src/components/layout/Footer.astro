@@ -2,14 +2,13 @@
 import InstagramIcon from "@/assets/iconos/instagram.svg"
 import TikTokIcon from "@/assets/iconos/tiktok.svg"
 import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
+import { getAllAddonServices, getAllServices } from "@/data/services"
+
+const services = [...getAllServices(), ...getAllAddonServices()]
 ---
 
 <footer class="footer">
 	<div class="footer-container">
-		<!-- Decorative elements -->
-		<div class="floating-element one" aria-hidden="true"></div>
-		<div class="floating-element two" aria-hidden="true"></div>
-
 		<div class="footer-content">
 			<!-- Main footer section -->
 			<div class="footer-main">
@@ -29,43 +28,48 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 
 				<nav aria-label="Enlaces del pie de pagina" class="footer-links">
 					<div class="links-section">
-						<h4>Recursos</h4>
+						<h2>Servicios</h2>
 						<ul>
-							<li><a href="#videos">Vídeos</a></li>
-							<li><a class="disabled-link" href="#guias">Guías</a></li>
-							<li><a class="disabled-link" href="#testimonios">Testimonios</a></li>
-							<li><a href="/blog">Blog</a></li>
+							{
+								services.map((service) => (
+									<li>
+										<a href={service.url}>{service.nameShort}</a>
+									</li>
+								))
+							}
 						</ul>
 					</div>
 
 					<div class="links-section">
-						<h4>Comunidad</h4>
+						<h2>Femm tribu</h2>
 						<ul>
-							<li><a class="disabled-link" href="#profesionales">Profesionales</a></li>
+							<li><a href="/sobre-mi">Quién soy</a></li>
+							<li><a href="/eventos">Talleres y eventos</a></li>
+							<li><a href="/blog">Blog</a></li>
 							<li><a href="/contacto">Contacto</a></li>
 						</ul>
 					</div>
 
 					<div class="links-section">
-						<h4>Legal</h4>
+						<h2>Legal</h2>
 						<ul>
 							<li><a href="/privacy">Política de privacidad</a></li>
-							<li><a href="#terminos">Términos de uso</a></li>
 							<li><a href="/cookies">Cookies</a></li>
 						</ul>
 					</div>
 				</nav>
 
 				<div class="footer-newsletter">
-					<h4>Mantente conectada</h4>
+					<h2>Mantente conectada</h2>
 					<p>Recibe nuestras últimas actualizaciones y recursos exclusivos</p>
 					<form class="newsletter-form" id="newsletter-form-footer">
+						<label for="newsletter-email-footer">Tu correo electrónico</label>
 						<input
 							type="email"
-							placeholder="tu@email.com"
+							autocomplete="email"
+							placeholder="nombre@correo.com"
 							class="newsletter-input"
 							id="newsletter-email-footer"
-							aria-label="Tu correo electrónico"
 						/>
 						<button type="submit" class="newsletter-button" id="newsletter-submit-footer">
 							Suscribirme
@@ -129,8 +133,10 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 			<!-- Bottom section -->
 			<div class="footer-bottom">
 				<div class="footer-bottom-content">
-					<p class="copyright">© 2025 Femm tribu. Todos los derechos reservados.</p>
-					<p class="made-with-love">Hecho con ❤️ para mujeres extraordinarias</p>
+					<p class="copyright">
+						© {new Date().getFullYear()} Femm tribu. Todos los derechos reservados.
+					</p>
+					<p class="made-with-love">Hecho con cariño en Valencia</p>
 				</div>
 			</div>
 			<!-- Developer Credit -->
@@ -148,24 +154,10 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 
 	<style>
 		.footer {
-			background: linear-gradient(135deg, #37443a 0%, #6a8067 100%);
+			background: #37443a;
 			color: #fff5eb;
 			position: relative;
 			overflow: hidden;
-		}
-
-		/* Decorative background pattern */
-		.footer::before {
-			content: "";
-			position: absolute;
-			top: 0;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			background-image:
-				radial-gradient(circle at 20% 30%, rgba(255, 245, 235, 0.05) 0%, transparent 50%),
-				radial-gradient(circle at 80% 70%, rgba(203, 110, 95, 0.08) 0%, transparent 60%);
-			pointer-events: none;
 		}
 
 		.footer-container {
@@ -179,56 +171,6 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 		.footer-content {
 			position: relative;
 			z-index: 2;
-		}
-
-		/* Floating decorative elements */
-		.floating-element {
-			position: absolute;
-			border: 1px solid rgba(255, 245, 235, 0.1);
-			border-radius: 50%;
-			pointer-events: none;
-		}
-
-		.floating-element.one {
-			width: 120px;
-			height: 120px;
-			top: 10%;
-			right: 5%;
-			animation: float-slow 20s ease-in-out infinite;
-		}
-
-		.floating-element.two {
-			width: 80px;
-			height: 80px;
-			bottom: 20%;
-			left: 8%;
-			animation: float-slow 25s ease-in-out infinite reverse;
-		}
-
-		.disabled-link {
-			pointer-events: none;
-			opacity: 0.6;
-			cursor: default;
-		}
-
-		@keyframes float-slow {
-			0%,
-			100% {
-				transform: translate(0, 0) rotate(0deg);
-				opacity: 0.3;
-			}
-			25% {
-				transform: translate(10px, -15px) rotate(90deg);
-				opacity: 0.5;
-			}
-			50% {
-				transform: translate(-5px, 10px) rotate(180deg);
-				opacity: 0.4;
-			}
-			75% {
-				transform: translate(15px, 5px) rotate(270deg);
-				opacity: 0.6;
-			}
 		}
 
 		/* Main footer content */
@@ -256,7 +198,7 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 		}
 
 		.footer-brand h3 {
-			font-family: "The Seasons", serif;
+			font-family: var(--font-display);
 			font-size: 1.8rem;
 			font-weight: 400;
 			margin-bottom: 15px;
@@ -277,8 +219,8 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 			gap: 40px;
 		}
 
-		.links-section h4 {
-			font-family: "The Seasons", serif;
+		.links-section h2 {
+			font-family: var(--font-display);
 			font-size: 1.1rem;
 			font-weight: 400;
 			margin-bottom: 20px;
@@ -300,7 +242,7 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 			font-family: "Questrial", sans-serif;
 			color: rgba(255, 245, 235, 0.8);
 			text-decoration: none;
-			font-size: 0.9rem;
+			font-size: 1rem;
 			transition: all 0.3s ease;
 			position: relative;
 		}
@@ -327,14 +269,15 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 
 		/* Newsletter section */
 		.footer-newsletter {
+			align-self: start;
 			background: rgba(255, 245, 235, 0.05);
 			padding: 30px;
 			border-radius: 20px;
 			border: 1px solid rgba(255, 245, 235, 0.1);
 		}
 
-		.footer-newsletter h4 {
-			font-family: "The Seasons", serif;
+		.footer-newsletter h2 {
+			font-family: var(--font-display);
 			font-size: 1.1rem;
 			font-weight: 400;
 			margin-bottom: 10px;
@@ -369,7 +312,7 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 		}
 
 		.newsletter-input::placeholder {
-			color: rgba(255, 245, 235, 0.5);
+			color: rgba(255, 245, 235, 0.75);
 		}
 
 		.newsletter-input:focus {
@@ -380,8 +323,8 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 
 		.newsletter-button {
 			padding: 12px 20px;
-			background: linear-gradient(135deg, #cb6e5f 0%, #d5a18e 100%);
-			color: white;
+			background: #fff5eb;
+			color: #37443a;
 			border: none;
 			border-radius: 25px;
 			font-family: "Questrial", sans-serif;
@@ -478,7 +421,6 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 			border: 1px solid rgba(255, 245, 235, 0.2);
 			border-radius: 25px;
 			background: rgba(255, 245, 235, 0.05);
-			backdrop-filter: blur(10px);
 			transition: all 0.3s ease;
 			font-weight: 500;
 		}
@@ -519,7 +461,7 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 		.made-with-love {
 			font-family: "Questrial", sans-serif;
 			font-size: 0.85rem;
-			color: rgba(255, 245, 235, 0.6);
+			color: rgba(255, 245, 235, 0.8);
 			margin: 0;
 		}
 
@@ -536,7 +478,7 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 
 		.developer-credit p {
 			margin: 0;
-			color: rgba(255, 245, 235, 0.6);
+			color: rgba(255, 245, 235, 0.8);
 			font-size: 0.85rem;
 			font-family: "Questrial", sans-serif;
 			display: flex;
@@ -655,10 +597,6 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 				text-align: center;
 				gap: 10px;
 			}
-
-			.floating-element {
-				display: none;
-			}
 		}
 
 		@media (max-width: 480px) {
@@ -708,11 +646,7 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 			e.preventDefault()
 			e.stopPropagation()
 
-			// Debug - agrega esto temporalmente para ver qué está pasando
-			console.log("Form submitted", { isSubmitting, email: emailInput.value })
-
 			if (isSubmitting) {
-				console.log("Already submitting, aborting")
 				return
 			}
 
@@ -731,8 +665,6 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 			hideMessage()
 
 			try {
-				console.log("Making POST request to /api/newsletter")
-
 				const response = await fetch("/api/newsletter", {
 					method: "POST",
 					headers: {
@@ -741,12 +673,9 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 					body: JSON.stringify({ email }),
 				})
 
-				console.log("Response received", { status: response.status })
-
 				const data = await response.json()
 
 				if (data.success) {
-					console.log("Newsletter subscription successful:", data)
 					showMessage(data.message, "success")
 					submitButton.textContent = "¡Suscrita!"
 					emailInput.value = ""
@@ -771,7 +700,7 @@ import WhatsAppIcon from "@/assets/iconos/whatsapp.svg"
 		function showMessage(message: string, type: "success" | "error") {
 			messageDiv.textContent = message
 			messageDiv.className = `mt-4 text-sm ${
-				type === "success" ? "text-white-700" : "text-red-700"
+				type === "success" ? "text-cream" : "text-coral-light"
 			} px-4 py-2 rounded-lg`
 			messageDiv.classList.remove("hidden")
 		}

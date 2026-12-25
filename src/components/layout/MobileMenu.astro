@@ -55,6 +55,7 @@ const { navItems, user } = Astro.props
 											},
 										]}
 										aria-disabled={item.disabled}
+										aria-expanded="false"
 										data-main-href={item.href}
 									>
 										<span class="flex-1 text-left">{item.label}</span>
@@ -77,9 +78,7 @@ const { navItems, user } = Astro.props
 										<div class="flex flex-col gap-3 pt-2 pl-4">
 											{item.subGroups.map((group) => (
 												<div>
-													<p class="mb-1 text-[11px] font-semibold tracking-wider uppercase opacity-60">
-														{group.label}
-													</p>
+													<p class="text-primary mb-1 text-sm">{group.label}</p>
 													<div class="flex flex-col gap-1">
 														{group.items.map((subItem) => (
 															<a href={subItem.href} class="mobile-link mobile-sublink text-sm">
@@ -122,7 +121,7 @@ const { navItems, user } = Astro.props
 						rel="noopener noreferrer"
 						class="bg-accent text-accent-foreground hover:bg-accent/90 inline-flex w-full items-center justify-center rounded-full px-6 py-3 font-medium transition-colors duration-300"
 					>
-						Reserva tu cita
+						Reserva una llamada gratuita
 					</a>
 				</div>
 			</div>
@@ -204,7 +203,11 @@ const { navItems, user } = Astro.props
 		max-width: 400px;
 		height: 100vh;
 		background: linear-gradient(135deg, #fff5eb 0%, #d5a18e 100%);
-		transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+		/* hidden keeps the closed menu out of the tab order */
+		visibility: hidden;
+		transition:
+			right 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+			visibility 0.4s;
 		z-index: 1000;
 		box-shadow: -10px 0 50px rgba(55, 68, 58, 0.2);
 		overflow-y: auto;
@@ -213,6 +216,7 @@ const { navItems, user } = Astro.props
 
 	.mobile-menu.active {
 		right: 0;
+		visibility: visible;
 	}
 
 	.mobile-menu-content {
@@ -223,7 +227,7 @@ const { navItems, user } = Astro.props
 	}
 
 	.mobile-link {
-		font-family: "The Seasons", serif;
+		font-family: var(--font-display);
 		font-size: 1.8rem;
 		color: #37443a;
 		text-decoration: none;
@@ -268,11 +272,15 @@ const { navItems, user } = Astro.props
 	}
 
 	.mobile-submenu {
-		transition: max-height 0.3s ease-in-out;
+		visibility: hidden;
+		transition:
+			max-height 0.3s ease-in-out,
+			visibility 0.3s;
 	}
 
 	.mobile-submenu.active {
-		max-height: 500px;
+		visibility: visible;
+		max-height: 800px;
 	}
 
 	.mobile-sublink {
@@ -475,7 +483,7 @@ const { navItems, user } = Astro.props
 			trigger.addEventListener("click", (e) => {
 				e.preventDefault()
 				const navItem = trigger.closest(".mobile-nav-item")
-				const submenu = navItem?.querySelector(".mobile-submenu")
+				const submenu = navItem?.querySelector<HTMLElement>(".mobile-submenu")
 				const arrow = trigger.querySelector(".mobile-dropdown-arrow")
 
 				if (!submenu) return
@@ -485,12 +493,14 @@ const { navItems, user } = Astro.props
 				if (isActive) {
 					// Close submenu
 					trigger.classList.remove("active")
+					trigger.setAttribute("aria-expanded", "false")
 					submenu.classList.remove("active")
 					submenu.style.maxHeight = "0"
 					arrow?.classList.remove("rotate-180")
 				} else {
 					// Open submenu
 					trigger.classList.add("active")
+					trigger.setAttribute("aria-expanded", "true")
 					submenu.classList.add("active")
 					submenu.style.maxHeight = submenu.scrollHeight + "px"
 					arrow?.classList.add("rotate-180")
