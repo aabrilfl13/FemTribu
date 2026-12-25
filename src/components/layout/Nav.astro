@@ -16,33 +16,40 @@ const { scrolled = false, initialUser: userProp } = Astro.props
 const user = userProp !== undefined ? userProp : Astro.locals.user
 
 const navItems = [
-	{ label: "Inicio", href: "/#" },
+	{ label: "Inicio", href: "/" },
 	{ label: "Femm tribu", href: "/sobre-mi" },
 	{
 		label: "Servicios",
 		href: "/servicios",
 		subGroups: [
 			{
-				label: "Consultas",
+				label: "Embarazo",
 				items: [
-					{ label: "Salud Hormonal", href: "/servicios/salud-hormonal" },
-					{ label: "Preconcepcional", href: "/servicios/preconcepcional" },
 					{ label: "Preparación al Parto", href: "/servicios/preparacion-al-parto" },
-					{ label: "Lactancia", href: "/servicios/lactancia" },
-					{ label: "Menopausia", href: "/servicios/menopausia" },
+					{ label: "FemmBarre Maternity", href: "/servicios/femmbarre" },
 				],
 			},
 			{
-				label: "Packs",
-				items: [{ label: "Conoce tu Ciclo", href: "/servicios/conoce-tu-ciclo" }],
+				label: "Bebé y lactancia",
+				items: [
+					{ label: "Lactancia", href: "/servicios/lactancia" },
+					{ label: "Pendientes para Bebés", href: "/servicios/pendientes-bebe" },
+				],
 			},
 			{
-				label: "Clases",
-				items: [{ label: "FemmBarre Maternity", href: "/servicios/femmbarre" }],
+				label: "Ciclo y fertilidad",
+				items: [
+					{ label: "Preconcepcional", href: "/servicios/preconcepcional" },
+					{ label: "Salud Hormonal", href: "/servicios/salud-hormonal" },
+					{ label: "Conoce tu Ciclo", href: "/servicios/conoce-tu-ciclo" },
+				],
 			},
 			{
-				label: "Servicios puntuales",
-				items: [{ label: "Pendientes para Bebés", href: "/servicios/pendientes-bebe" }],
+				label: "Menopausia",
+				items: [
+					{ label: "Consulta de Menopausia", href: "/servicios/menopausia" },
+					{ label: "Ver todos los servicios", href: "/servicios" },
+				],
 			},
 		],
 	},
@@ -111,16 +118,14 @@ const navItems = [
 											/>
 										</svg>
 									</button>
-									<div class="dropdown-menu invisible absolute top-full left-1/2 mt-2 flex -translate-x-1/2 gap-0 rounded-lg bg-white py-3 opacity-0 shadow-lg transition-all duration-300">
+									<div class="dropdown-menu bg-cream invisible absolute top-full left-1/2 mt-2 flex -translate-x-1/2 gap-0 rounded-2xl py-4 opacity-0 shadow-lg transition-all duration-300">
 										{item.subGroups.map((group, groupIndex) => (
-											<div class:list={["px-4", { "border-l border-[#f0ebe6]": groupIndex > 0 }]}>
-												<p class="mb-2 px-2 text-[11px] font-semibold tracking-wider text-[#b0a898] uppercase">
-													{group.label}
-												</p>
+											<div class:list={["px-4", { "border-forest/15 border-l": groupIndex > 0 }]}>
+												<p class="font-display text-primary mb-2 px-2 text-base">{group.label}</p>
 												{group.items.map((subItem) => (
 													<a
 														href={subItem.href}
-														class="dropdown-item block rounded-md px-2 py-1.5 text-sm whitespace-nowrap text-[#37443a] transition-colors duration-200 hover:bg-[#f5f5f5] hover:text-[#cb6e5f]"
+														class="dropdown-item hover:bg-coral-light/25 hover:text-accent block rounded-md px-2 py-1.5 text-sm whitespace-nowrap text-[#37443a] transition-colors duration-200"
 													>
 														{subItem.label}
 													</a>
@@ -344,6 +349,16 @@ const navItems = [
 			// Open on hover
 			wrapper.addEventListener("mouseenter", openDropdown)
 			wrapper.addEventListener("mouseleave", closeDropdown)
+
+			// Keyboard: close with Escape or when focus leaves the menu
+			wrapper.addEventListener("keydown", (e) => {
+				if (e.key !== "Escape" || !isOpen) return
+				closeDropdown()
+				trigger.focus()
+			})
+			wrapper.addEventListener("focusout", (e) => {
+				if (!wrapper.contains(e.relatedTarget)) closeDropdown()
+			})
 
 			// Toggle on click (for touch devices)
 			trigger.addEventListener("click", (e) => {

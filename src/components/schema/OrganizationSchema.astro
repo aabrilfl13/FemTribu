@@ -27,7 +27,7 @@ const organizationSchema = {
 	"image": images.ogImage,
 
 	// Ubicación
-	"address": getSchemaAddress(false),
+	"address": getSchemaAddress(),
 
 	// Área de servicio
 	"areaServed": [
@@ -49,7 +49,6 @@ const organizationSchema = {
 		"@type": "ContactPoint",
 		"contactType": "customer service",
 		"availableLanguage": ["Spanish"],
-		"contactOption": "TollFree",
 	},
 	"telephone": BUSINESS_INFO.phone,
 
@@ -58,9 +57,7 @@ const organizationSchema = {
 
 	// Fundador
 	"founder": {
-		"@type": "Person",
-		"name": BUSINESS_INFO.founder.name,
-		"jobTitle": BUSINESS_INFO.founder.jobTitle,
+		"@id": `${siteUrl}#person`,
 	},
 
 	// Servicios ofrecidos (dinámico desde services.ts)

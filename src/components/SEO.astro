@@ -47,8 +47,8 @@ const isDevelopment = import.meta.env.ENV === "development"
 		</>
 	) : (
 		<>
-			<meta name="robots" content="index, follow, noai, noimageai" />
-			<meta name="googlebot" content="index, follow, noai, noimageai" />
+			<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+			<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
 		</>
 	)
 }

@@ -40,17 +40,24 @@ const personSchema = {
 	"image": images.founderPortrait,
 
 	// Location
-	"address": getSchemaAddress(false),
+	"address": getSchemaAddress(),
 
 	// Expertise
 	"knowsAbout": BUSINESS_INFO.founder.expertise,
+
+	// Qualifications
+	"hasCredential": BUSINESS_INFO.founder.credentials.map((credential) => ({
+		"@type": "EducationalOccupationalCredential",
+		"name": credential.name,
+		"recognizedBy": { "@type": "Organization", "name": credential.by },
+	})),
 
 	// Description
 	"description": BUSINESS_INFO.founder.description,
 
 	// URL
-	"url": `${siteUrl}/sobre-mi`,
-	"mainEntityOfPage": `${siteUrl}/sobre-mi`,
+	"url": new URL("/sobre-mi", siteUrl).toString(),
+	"mainEntityOfPage": new URL("/sobre-mi", siteUrl).toString(),
 
 	// Social Media
 	"sameAs": BUSINESS_INFO.socialLinks,

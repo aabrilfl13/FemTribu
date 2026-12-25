@@ -1,134 +1,58 @@
 ---
-// SVG icons matching lucide-react
-const CheckIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`
-
-const pillars = [
-	{
-		icon: "/images/icons/illustrations/ilustracion-negro_14.svg",
-		title: "Ciencia",
-		description: "Basado en evidencia científica actualizada y mi experiencia como matrona",
-		color: "text-accent",
-		bgColor: "bg-accent/10",
-	},
-	{
-		icon: "/images/icons/illustrations/ilustracion-negro_04.svg",
-		title: "Espiritualidad",
-		description: "Conectando con tu esencia femenina y los ciclos naturales de la vida",
-		color: "text-secondary",
-		bgColor: "bg-secondary/10",
-	},
-	{
-		icon: "/images/icons/illustrations/ilustracion-negro_02.svg",
-		title: "Autocuidado",
-		description: "Herramientas prácticas para cuidarte en cada etapa de tu camino",
-		color: "text-coral",
-		bgColor: "bg-coral/10",
-	},
-]
-
-const keyPoints = [
-	"Acompañamiento online y presencial en Valencia",
-	"Todas las etapas: embarazo, parto, postparto, lactancia, menopausia",
-	"Comunidad de mujeres que se apoyan",
+const credentials = [
+	{ title: "Matrona", place: "Especialidad en el Hospital Can Misses, Ibiza" },
+	{ title: "Máster en Lactancia Materna Avanzada", place: "IFSES" },
+	{ title: "Instructora de Barre", place: "The Barre Lab" },
 ]
 ---
 
-<section id="sobre-femm-tribu" class="relative overflow-hidden py-24 lg:py-32">
-	{/* Background decorations */}
-	<div
-		class="bg-coral-light/10 shape-organic absolute top-0 right-0 h-96 w-96 translate-x-1/2 -translate-y-1/2"
-	>
-	</div>
-	<div
-		class="bg-secondary/10 shape-blob absolute bottom-0 left-0 h-64 w-64 -translate-x-1/2 translate-y-1/2"
-	>
-	</div>
+<section id="sobre-femm-tribu" class="bg-forest text-cream relative overflow-hidden py-20 lg:py-28">
+	<span
+		class="bg-organic-cells pointer-events-none absolute inset-0 opacity-[0.06]"
+		aria-hidden="true"></span>
 
-	<div class="relative z-10 container mx-auto px-4 lg:px-8">
-		{/* FemmTribu Section - Main Focus */}
-		<div class="mx-auto mb-16 max-w-4xl text-center lg:mb-20">
-			<span
-				class="bg-coral-light/30 text-primary mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm"
-				data-animate="animate-fade-up"
-				data-animate-duration="1s"
-				data-animate-delay="0.1s"
-			>
-				<img
-					src="/images/icons/illustrations/ilustracion-negro_11.svg"
-					alt="Plant icon"
-					class="h-8 w-8"
-					loading="lazy"
-				/>
-				Sobre Femm tribu
-			</span>
-			<h2
-				class="font-display text-primary mb-6 text-4xl sm:text-5xl lg:text-6xl"
-				data-animate="animate-fade-up"
-				data-animate-duration="1s"
-				data-animate-delay="0.2s"
-			>
-				¿Qué es{" "}
-				<span class="text-accent">Femm</span>
-				<span class="text-secondary">tribu</span>?
-			</h2>
-			<p
-				class="text-muted-foreground mx-auto mb-8 max-w-3xl text-lg lg:text-xl"
-				data-animate="animate-fade-up"
-				data-animate-duration="1s"
-				data-animate-delay="0.3s"
-			>
-				Un espacio online creado por mujeres, para mujeres. Donde la <strong class="text-primary"
-					>ciencia</strong
-				> se encuentra con la <strong class="text-primary">espiritualidad</strong> para acompañarte en
-				cada momento de tu vida.
-			</p>
+	<div
+		class="relative container mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:px-8"
+	>
+		<img
+			src="/images/about-me/maria-belenguer-640.webp"
+			alt="María Belenguer, matrona, sonriendo con gafas redondas y pelo rizado"
+			width="640"
+			height="640"
+			loading="lazy"
+			class="shape-organic mx-auto aspect-square w-full max-w-xs object-cover lg:max-w-none"
+		/>
 
-			{/* Three Pillars - Compact */}
-			<div class="mb-8 flex flex-wrap justify-center gap-4">
+		<div>
+			<h2 class="font-display text-3xl text-balance lg:text-5xl">Hola, soy María</h2>
+			<div class="text-cream/90 mt-6 max-w-[60ch] space-y-4 text-lg leading-relaxed text-pretty">
+				<p>
+					Femm tribu nace de algo que veía una y otra vez: mujeres que se sienten acompañadas solo a
+					medias. Acompañadas en lo físico y en lo médico, pero no siempre en cómo se sienten y qué
+					necesitan.
+				</p>
+				<p>
+					Por eso junto ciencia, autocuidado y una parte más espiritual, la de volver a escuchar a
+					tu cuerpo. Aquí caben tus emociones, tu historia y tu ritmo.
+				</p>
+			</div>
+
+			<dl class="border-cream/20 divide-cream/20 mt-8 max-w-xl divide-y border-y">
 				{
-					pillars.map((pillar, index) => (
-						<div
-							class={`flex items-center gap-2 rounded-full px-5 py-3 ${pillar.bgColor} border-border/30 border`}
-							data-animate="animate-fade-up"
-							data-animate-duration="1s"
-							data-animate-delay={`${index * 150}ms`}
-						>
-							<pillar.icon class={`h-5 w-5 ${pillar.color}`} />
-							<span class="text-primary font-medium">{pillar.title}</span>
+					credentials.map((c) => (
+						<div class="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-6">
+							<dt>{c.title}</dt>
+							<dd class="text-cream/80 sm:text-right">{c.place}</dd>
 						</div>
 					))
 				}
-			</div>
+			</dl>
 
-			{/* Key Points */}
-			<div class="mb-8 flex flex-wrap justify-center gap-3">
-				{
-					keyPoints.map((point, index) => (
-						<div
-							class="bg-muted/50 flex items-center gap-2 rounded-full px-4 py-2 text-sm"
-							data-animate="animate-fade-up"
-							data-animate-duration="1s"
-							data-animate-delay={`${index * 150}ms`}
-						>
-							<span class="text-accent h-4 w-4 flex-shrink-0" set:html={CheckIcon} />
-							<span class="text-muted-foreground">{point}</span>
-						</div>
-					))
-				}
-			</div>
-		</div>
-		{/* CTA */}
-		<div
-			class="mt-16 text-center"
-			data-animate="animate-fade-up"
-			data-animate-duration="1s"
-			data-animate-delay="0.3s"
-		>
 			<a
 				href="/sobre-mi"
-				class="bg-accent text-cream font-body hover:bg-accent/90 hover:shadow-elegant rounded-full px-8 py-4 text-lg transition-all duration-300 hover:scale-105"
+				class="bg-cream text-forest hover:bg-coral-light mt-8 inline-flex h-14 items-center rounded-full px-8 transition-colors"
 			>
-				Conoce la historia completa <span aria-hidden="true">→</span>
+				Conoce mi historia
 			</a>
 		</div>
 	</div>

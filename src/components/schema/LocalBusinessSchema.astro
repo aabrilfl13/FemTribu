@@ -17,17 +17,11 @@ const localBusinessSchema = {
 	"@id": `${siteUrl}#localbusiness`,
 	"name": `Femm tribu - Matrona ${BUSINESS_INFO.address.locality}`,
 	"alternateName": `${BUSINESS_INFO.founder.name} Matrona`,
+	"parentOrganization": { "@id": `${siteUrl}#organization` },
 	"description": `Matrona en ${BUSINESS_INFO.address.locality} especializada en lactancia, preparación al parto, menopausia y salud hormonal. Atención presencial en ${BUSINESS_INFO.address.locality} y online.`,
 
 	// Location
-	"address": getSchemaAddress(true),
-
-	// Geographic area
-	"geo": {
-		"@type": "GeoCoordinates",
-		"latitude": BUSINESS_INFO.geo.latitude,
-		"longitude": BUSINESS_INFO.geo.longitude,
-	},
+	"address": getSchemaAddress(),
 
 	// URL & Img
 	"url": siteUrl,

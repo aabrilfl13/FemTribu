@@ -1,7 +1,7 @@
 /**
  * Single source of the per-"stage" colour classes.
- * Reused by ServiceMotif, ServiceDetail, OfferCard, FeatureList,
- * Eyebrow, SectionHeading and the /servicios hub.
+ * Reused by ServiceMotif, ServiceDetail, OfferCard, FeatureList
+ * and the service pages.
  */
 export type TintColor = "terracotta" | "coral" | "sage" | "forest" | "accent"
 /** Only the 4 stages that have a brand motif (ServiceMotif has no "accent"). */

@@ -1,106 +1,42 @@
 ---
-import EmailIcon from "@/assets/iconos/email.svg"
 import Button from "@/components/ui/Button.astro"
 import Input from "@/components/ui/Input.astro"
-
-const benefits = [
-	{
-		text: "Consejos mensuales",
-		icon: "/images/icons/illustrations/ilustracion-negro_10.svg",
-		title: "Consejos mensuales",
-	},
-	{
-		text: "Recursos gratuitos",
-		icon: "/images/icons/illustrations/ilustracion-negro_10.svg",
-		title: "Recursos gratuitos",
-	},
-	{
-		text: "Acceso prioritario",
-		icon: "/images/icons/illustrations/ilustracion-negro_10.svg",
-		title: "Acceso prioritario",
-	},
-]
 ---
 
-<section id="newsletter" class="relative overflow-hidden py-10 lg:py-18">
-	{/* Decorative elements */}
-
-	<div
-		class="bg-coral/10 absolute right-0 bottom-0 h-96 w-96 translate-x-1/3 translate-y-1/3 rounded-full blur-3xl"
-		aria-hidden="true"
-	>
-	</div>
-	<div
-		class="bg-coral-light/40 animate-pulse-soft absolute top-1/2 left-1/4 h-4 w-4 rounded-full"
-		aria-hidden="true"
-	>
-	</div>
-	<div
-		class="bg-sage/40 animate-pulse-soft absolute top-1/3 right-1/4 h-3 w-3 rounded-full"
-		style={{ animationDelay: "1s" }}
-		aria-hidden="true"
-	>
-	</div>
-
-	<div
-		class="relative z-10 container mx-auto px-4"
-		data-animate="animate-fade-up"
-		data-animate-duration="1s"
-		data-animate-delay="0.3s"
-	>
+<section id="newsletter" class="bg-coral-light/20 py-16 lg:py-24">
+	<div class="container mx-auto px-4">
 		<div class="mx-auto max-w-2xl text-center">
-			{/* Icon */}
-			<div
-				class="bg-coral/20 animate-pulse-soft mb-6 inline-flex h-16 w-16 items-center justify-center rounded-full"
-			>
-				<EmailIcon />
-			</div>
-
-			{/* Title */}
-			<h2 class="font-display text-primary mb-4 text-3xl md:text-4xl lg:text-5xl">
+			<h2 class="font-display text-primary text-3xl text-balance lg:text-4xl">
 				Únete a nuestra tribu
 			</h2>
-
-			{/* Subtitle */}
-			<p class="text-primary/80 mx-auto mb-8 max-w-lg text-lg leading-relaxed">
-				Recibe consejos exclusivos sobre salud femenina, novedades y recursos gratuitos directamente
-				en tu correo.
+			<p
+				class="text-muted-foreground mx-auto mt-4 mb-8 max-w-lg text-lg leading-relaxed text-pretty"
+			>
+				Recibe cada mes consejos de salud femenina, recursos gratuitos y las novedades antes que
+				nadie.
 			</p>
 
-			{/* Benefits */}
-			<div class="mb-8 flex flex-wrap justify-center gap-4">
-				{
-					benefits.map((benefit) => (
-						<div class="text-primary/70 flex items-center gap-2 text-sm">
-							<img src={benefit.icon} alt={benefit.title} class="h-6 w-6" loading="lazy" />
-							<span>{benefit.text}</span>
-						</div>
-					))
-				}
-			</div>
-
-			{/* Form */}
-			<!-- src/components/sections/NewsletterSection.astro -->{
-				/* Agrega method="post" y action="#" para prevenir comportamiento default */
-			}
+			{/* Agrega method="post" y action="#" para prevenir comportamiento default */}
 			<form
 				id="newsletter-form"
 				class="mx-auto max-w-md flex-col gap-3 sm:flex-row"
 				method="post"
 				action="#"
 			>
-				<div class="flex w-full gap-3">
-					{/* Email input */}
+				<label for="newsletter-email" class="text-primary mb-2 block text-left">
+					Tu correo electrónico
+				</label>
+				<div class="flex w-full flex-col gap-3 sm:flex-row">
 					<Input
 						id="newsletter-email"
 						type="email"
 						name="email"
-						placeholder="Tu correo electrónico"
+						placeholder="nombre@correo.com"
+						autocomplete="email"
 						required
-						aria-label="Tu correo electrónico"
-						class="bg-cream/10 border-coral text-primary placeholder:text-primary/50 focus:border-coral-light focus:ring-coral-light/20 h-12 flex-1"
+						class="bg-background border-forest/40 text-primary placeholder:text-primary/75 focus:border-accent focus:ring-accent/20 h-12 sm:flex-1"
 					/>
-					<Button id="newsletter-submit" type="submit" variant="hero" class="whitespace-nowrap">
+					<Button id="newsletter-submit" type="submit" variant="hero" class="h-12">
 						Suscribirme
 					</Button>
 				</div>
@@ -112,6 +48,17 @@ const benefits = [
 				>
 				</div>
 			</form>
+			<p class="text-muted-foreground mt-6">
+				¿Prefieres hablar con otras mujeres?
+				<a
+					href={import.meta.env.WHATSAPP_COMMUNITY_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-accent underline underline-offset-4"
+				>
+					Entra en la comunidad de WhatsApp
+				</a>
+			</p>
 		</div>
 	</div>
 </section>
@@ -128,11 +75,7 @@ const benefits = [
 		e.preventDefault()
 		e.stopPropagation()
 
-		// Debug - agrega esto temporalmente para ver qué está pasando
-		console.log("Form submitted", { isSubmitting, email: emailInput.value })
-
 		if (isSubmitting) {
-			console.log("Already submitting, aborting")
 			return
 		}
 
@@ -151,8 +94,6 @@ const benefits = [
 		hideMessage()
 
 		try {
-			console.log("Making POST request to /api/newsletter")
-
 			const response = await fetch("/api/newsletter", {
 				method: "POST",
 				headers: {
@@ -160,8 +101,6 @@ const benefits = [
 				},
 				body: JSON.stringify({ email }),
 			})
-
-			console.log("Response received", { status: response.status })
 
 			const data = await response.json()
 

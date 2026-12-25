@@ -8,7 +8,10 @@ import FAQSchema from "@/components/schema/FAQSchema.astro"
 import ServiceSchema from "@/components/schema/ServiceSchema.astro"
 import VideoSchema from "@/components/schema/VideoSchema.astro"
 import Button from "@/components/ui/Button.astro"
+import FeatureList from "@/components/ui/FeatureList.astro"
 import FloatingReserve from "@/components/ui/FloatingReserve.astro"
+import MariaNote from "@/components/ui/MariaNote.astro"
+import { getWhatsAppUrl } from "@/data/business-info"
 import { SERVICES } from "@/data/services"
 import Layout from "@/layouts/Layout.astro"
 import { getAssetUrl } from "@/services/directus"
@@ -21,9 +24,8 @@ const serviceData = SERVICES.femmbarre
 const benefits = [
 	{
 		icon: "b6de0f5d-eebd-4a32-996c-8baaf980378f",
-		title: "Fuerza total body",
-		description:
-			"Trabajo de fuerza de todo el cuerpo con especial atención en espalda, abdomen, piernas y suelo pélvico.",
+		title: "Fuerza de todo el cuerpo",
+		description: "Trabajamos sobre todo espalda, abdomen, piernas y suelo pélvico.",
 	},
 	{
 		icon: "6ee80f09-cb27-4bcc-bc5c-cdd6b15ac547",
@@ -33,9 +35,9 @@ const benefits = [
 	},
 	{
 		icon: "072ed3fb-40ab-45e7-ba35-c79f349bb176",
-		title: "Guiado por María, matrona",
+		title: "Te guía una matrona",
 		description:
-			"Las sesiones están guiadas por María, matrona e instructora de Barre, con un enfoque respetuoso, seguro y adaptado a cada etapa.",
+			"Soy matrona e instructora de Barre. Adapto cada ejercicio al trimestre en el que estás.",
 	},
 	{
 		icon: "13bac3ec-332d-497e-88c1-142652fdfb67",
@@ -77,7 +79,7 @@ const includedFeatures = [
 	"Acceso a la biblioteca de sesiones grabadas",
 	"Guiada por María, matrona e instructora de Barre",
 	"Adaptado a cada trimestre del embarazo",
-	"Sin permanencia — cancela cuando quieras",
+	"Sin permanencia, cancelas cuando quieras",
 ]
 
 const faqs = [
@@ -119,11 +121,12 @@ const videoTeaser = {
 	provider: "youtube" as const,
 	title: "¿Qué es FemmBarre Maternity? Barre prenatal online guiado por matrona",
 	description:
-		"Vídeo de presentación de FemmBarre Maternity — barre prenatal online guiado por María, matrona e instructora de Barre.",
+		"Vídeo de presentación de FemmBarre Maternity, barre prenatal online guiado por María, matrona e instructora de Barre.",
 	url: `https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}`,
 	thumbnailUrl: `https://i.ytimg.com/vi/${YOUTUBE_VIDEO_ID}/hqdefault.jpg`,
 	duration: 66,
-	createdAt: new Date(),
+	/** Real YouTube publish date: it goes into the VideoObject schema. */
+	createdAt: new Date("2026-07-29T22:00:16Z"),
 }
 
 const seoData = {
@@ -136,11 +139,13 @@ const seoData = {
 	},
 }
 
-const phoneNumber = import.meta.env.WHATSAPP_NUMBER
+const subscribeUrl = getWhatsAppUrl(
+	`Hola! Me interesa suscribirme a *${serviceName}* de *Femm tribu*.`
+)
 ---
 
 <Layout navScrolled={true} {...seoData}>
-	<BreadcrumbSchema items={[{ name: "Servicios", href: "/servicios/" }, { name: serviceName }]} />
+	<BreadcrumbSchema items={[{ name: "Servicios", href: "/servicios" }, { name: serviceName }]} />
 	<ServiceSchema
 		name={serviceData.name}
 		description={serviceData.description}
@@ -149,6 +154,7 @@ const phoneNumber = import.meta.env.WHATSAPP_NUMBER
 		isSubscription={true}
 		billingPeriod="month"
 		onlineOnly={true}
+		url={serviceData.url}
 	/>
 	<FAQSchema faqs={faqs} />
 	<VideoSchema
@@ -161,234 +167,128 @@ const phoneNumber = import.meta.env.WHATSAPP_NUMBER
 	/>
 	<main id="main-content">
 		<!-- Hero -->
-		<section class="relative mt-16 overflow-hidden pt-21 pb-16 lg:pb-24" data-funnel-section="hero">
-			<div class="relative z-10 container mx-auto px-4 lg:px-8">
-				<div class="grid items-center gap-12 lg:grid-cols-2">
-					<!-- Text -->
-					<div class="text-center lg:text-left">
-						<span
-							class="bg-accent/10 text-accent border-accent/20 mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm"
-							data-animate="animate-fade-up"
-							data-animate-duration="1s"
-						>
-							Suscripción mensual
-						</span>
-						<h1
-							class="font-display text-primary mb-6 text-4xl sm:text-5xl lg:text-6xl"
-							data-animate="animate-fade-up"
-							data-animate-duration="1s"
-							data-animate-delay="0.1s"
-						>
-							FemmBarre <span class="text-accent">Maternity</span>
-						</h1>
-						<p
-							class="text-muted-foreground mx-auto mb-8 max-w-lg text-lg leading-relaxed lg:mx-0"
-							data-animate="animate-fade-up"
-							data-animate-duration="1s"
-							data-animate-delay="0.2s"
-						>
-							Un programa diseñado para acompañarte durante el embarazo a través del movimiento
-							consciente, el fortalecimiento corporal y la conexión con tu bebé. Guiado por María,
-							matrona e instructora de Barre.
-							<span class="text-accent">Online, desde donde estés.</span>
-						</p>
+		<section class="bg-coral-light/20 pt-28 pb-16 lg:pt-36 lg:pb-24" data-funnel-section="hero">
+			<div
+				class="container mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-2 lg:gap-16 lg:px-8"
+			>
+				<div>
+					<h1 class="font-display text-primary text-4xl text-balance sm:text-5xl xl:text-6xl">
+						FemmBarre Maternity: barre prenatal online
+					</h1>
+					<p
+						class="text-muted-foreground mt-6 max-w-lg text-lg leading-relaxed text-pretty lg:text-xl"
+					>
+						Clases para mover y fortalecer tu cuerpo durante el embarazo y conectar con tu bebé. Las
+						guío yo, María, matrona e instructora de Barre, y las haces desde donde estés.
+					</p>
 
-						<div
-							class="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start"
-							data-animate="animate-fade-up"
-							data-animate-duration="1s"
-							data-animate-delay="0.3s"
-							data-reserve-cta
+					<div class="mt-8" data-reserve-cta>
+						<Button
+							href={subscribeUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							variant="hero"
+							size="lg"
+							data-subscribe="hero"
 						>
-							<Button id="subscribe-btn" variant="hero" size="lg"> Suscribirse — 35€/mes </Button>
-							<!-- <Button id="trial-btn" variant="outline" size="lg"> Probar clase gratuita </Button> -->
-						</div>
-					</div>
-
-					<!-- Video preview -->
-					<div class="relative mx-auto w-full max-w-md lg:max-w-none">
-						<div
-							class="shadow-warm border-accent/20 overflow-hidden rounded-3xl border-2"
-							data-animate="animate-fade-up"
-							data-animate-duration="1s"
-							data-animate-delay="0.3s"
-						>
-							<VideoPlayerFactory
-								provider={videoTeaser.provider}
-								url={videoTeaser.url}
-								title={videoTeaser.title}
-								client:load
-							/>
-						</div>
-						<div
-							class="bg-card shadow-warm border-border/50 absolute -bottom-6 -left-4 rounded-2xl border p-4 lg:-bottom-4"
-							data-animate="animate-fade-up"
-							data-animate-duration="1s"
-							data-animate-delay="0.6s"
-						>
-							<div class="flex items-center gap-2">
-								<div class="bg-accent/10 flex h-10 w-10 items-center justify-center rounded-full">
-									<img
-										src={getAssetUrl("7e0777a9-a0b5-44c4-a67f-14ec78c9f9fa")}
-										alt=""
-										class="h-6 w-6 object-contain"
-										loading="lazy"
-									/>
-								</div>
-								<div>
-									<p class="font-display text-primary text-sm">Online, a tu ritmo</p>
-									<p class="text-muted-foreground font-body text-xs">Clase nueva cada semana</p>
-								</div>
-							</div>
-						</div>
+							Suscribirme por {serviceData.priceMin}€ al mes
+						</Button>
+						<p class="text-muted-foreground mt-3">Sin permanencia. Cancelas cuando quieras.</p>
 					</div>
 				</div>
-			</div>
-			<div
-				class="bg-accent/10 shape-organic absolute top-20 right-0 h-96 w-96 translate-x-1/2 -translate-y-1/2"
-			>
-			</div>
-			<div
-				class="bg-coral/10 shape-blob absolute bottom-0 left-0 h-64 w-64 -translate-x-1/2 translate-y-1/2"
-			>
+
+				<!-- Video preview -->
+				<div class="mx-auto w-full max-w-md overflow-hidden rounded-3xl lg:max-w-none">
+					<VideoPlayerFactory
+						provider={videoTeaser.provider}
+						url={videoTeaser.url}
+						title={videoTeaser.title}
+						client:load
+					/>
+				</div>
 			</div>
 		</section>
 
 		<!-- Benefits -->
-		<section class="bg-muted/30 py-20" data-funnel-section="benefits">
-			<div class="container mx-auto px-4 lg:px-8">
-				<div class="mb-16 text-center">
-					<h2
-						class="font-display text-primary mb-4 text-3xl lg:text-4xl"
-						data-animate="animate-fade-up"
-						data-animate-duration="1s"
-					>
-						¿Por qué FemmBarre?
+		<section class="py-16 lg:py-24" data-funnel-section="benefits">
+			<div
+				class="container mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:px-8"
+			>
+				<div>
+					<h2 class="font-display text-primary text-3xl text-balance lg:text-4xl">
+						Qué te aporta en el embarazo
 					</h2>
-					<p class="text-muted-foreground mx-auto max-w-2xl">
-						Una práctica pensada para ti y tu bebé, con todos los beneficios del barre adaptados al
-						embarazo.
+					<p class="text-muted-foreground mt-4 text-lg leading-relaxed text-pretty">
+						Los ejercicios del barre, adaptados a tu barriga y al trimestre en el que estés.
 					</p>
 				</div>
 
-				<div class="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+				<ul class="divide-forest/20 border-forest/20 divide-y border-y">
 					{
-						benefits.map((benefit, index) => (
-							<div
-								class="bg-card border-border/50 hover:border-accent/30 hover:shadow-warm rounded-2xl border p-6 text-center transition-all duration-300"
-								data-animate="animate-fade-up"
-								data-animate-duration="1s"
-								data-animate-delay={`${index * 150}ms`}
-							>
-								<div class="bg-accent/10 mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl text-2xl">
-									<img
-										src={getAssetUrl(benefit.icon)}
-										alt={benefit.title}
-										class="h-8 w-8 object-contain"
-										loading="lazy"
-									/>
+						benefits.map((benefit) => (
+							<li class="flex gap-5 py-6">
+								<img
+									src={getAssetUrl(benefit.icon)}
+									alt=""
+									width="40"
+									height="40"
+									class="h-10 w-10 flex-shrink-0 object-contain"
+									loading="lazy"
+								/>
+								<div>
+									<h3 class="font-display text-primary text-xl">{benefit.title}</h3>
+									<p class="text-muted-foreground mt-2 leading-relaxed text-pretty">
+										{benefit.description}
+									</p>
 								</div>
-								<h3 class="font-display text-primary mb-2 text-lg">{benefit.title}</h3>
-								<p class="text-muted-foreground text-sm">{benefit.description}</p>
-							</div>
+							</li>
 						))
 					}
-				</div>
+				</ul>
 			</div>
 		</section>
 
-		<!-- Schedule -->
-		<section class="py-20" data-funnel-section="schedule">
-			<div class="container mx-auto px-4 lg:px-8">
-				<div class="mx-auto max-w-3xl">
-					<div class="mb-12 text-center">
-						<h2
-							class="font-display text-primary mb-4 text-3xl lg:text-4xl"
-							data-animate="animate-fade-up"
-							data-animate-duration="1s"
-						>
-							Cómo funciona
-						</h2>
-						<p class="text-muted-foreground">
-							Sin horario fijo. Cada semana se sube una clase nueva a la biblioteca y accedes cuando
-							quieras.
-						</p>
-					</div>
-
-					<div
-						class="bg-card border-border/50 hover:border-accent/30 flex items-center gap-4 rounded-2xl border p-6 transition-colors"
-						data-animate="animate-fade-up"
-						data-animate-duration="1s"
-					>
-						<div
-							class="bg-accent/10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl text-xl"
-						>
-							<img
-								src={getAssetUrl("ca8e9ea4-0520-42e3-a1cc-da142f8a674f")}
-								alt=""
-								class="h-6 w-6 object-contain"
-								loading="lazy"
-							/>
-						</div>
-						<div>
-							<p class="font-display text-primary text-lg">Clase nueva cada semana</p>
-							<p class="text-muted-foreground text-sm">
-								Sin día ni hora fija — entrena cuando mejor te venga.
-							</p>
-						</div>
-					</div>
+		<!-- Schedule + material necesario -->
+		<section
+			class="bg-forest text-cream relative overflow-hidden py-16 lg:py-24"
+			data-funnel-section="schedule"
+		>
+			<span
+				class="bg-organic-cells pointer-events-none absolute inset-0 opacity-[0.06]"
+				aria-hidden="true"></span>
+			<div
+				class="relative container mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-2 lg:gap-20 lg:px-8"
+			>
+				<div>
+					<h2 class="font-display text-3xl text-balance lg:text-4xl">Cómo funciona</h2>
+					<p class="text-cream/90 mt-4 text-lg leading-relaxed text-pretty">
+						Cada semana subo una clase nueva a la biblioteca. No hay día ni hora fija: entrenas
+						cuando mejor te venga y repites las que quieras.
+					</p>
 				</div>
-			</div>
-		</section>
-
-		<!-- Material necesario -->
-		<section class="bg-muted/30 py-20" data-funnel-section="materials">
-			<div class="container mx-auto px-4 lg:px-8">
-				<div class="mx-auto max-w-3xl">
-					<div class="mb-12 text-center">
-						<h2
-							class="font-display text-primary mb-4 text-3xl lg:text-4xl"
-							data-animate="animate-fade-up"
-							data-animate-duration="1s"
-						>
-							¿Qué necesitas?
-						</h2>
-						<p class="text-muted-foreground">
-							Material sencillo y accesible. Si no dispones de algo, siempre se ofrecen
-							alternativas.
-						</p>
-					</div>
-
-					<div class="grid gap-4 sm:grid-cols-2">
+				<div data-funnel-section="materials">
+					<h2 class="font-display text-3xl text-balance lg:text-4xl">Qué necesitas</h2>
+					<p class="text-cream/90 mt-4 text-lg leading-relaxed text-pretty">
+						Si te falta algo, siempre te doy una alternativa.
+					</p>
+					<ul class="divide-cream/20 border-cream/20 mt-6 divide-y border-y">
 						{
-							materials.map((item, index) => (
-								<div
-									class="bg-card border-border/50 flex items-center gap-4 rounded-2xl border p-5"
-									data-animate="animate-fade-up"
-									data-animate-duration="1s"
-									data-animate-delay={`${index * 100}ms`}
-								>
-									<div
-										class={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl text-lg ${item.required ? "bg-accent/10" : "bg-muted"}`}
-									>
-										{item.required ? "✓" : "~"}
-									</div>
-									<div>
-										<p class="font-display text-primary text-sm">{item.name}</p>
-										{!item.required && <p class="text-muted-foreground text-xs">Opcional</p>}
-									</div>
-								</div>
+							materials.map((item) => (
+								<li class="flex justify-between gap-4 py-3">
+									<span>{item.name}</span>
+									{!item.required && <span class="text-cream/80">Opcional</span>}
+								</li>
 							))
 						}
-					</div>
+					</ul>
 				</div>
 			</div>
 		</section>
 
 		<!-- FAQs -->
-		<section class="pt-20" data-funnel-section="faq">
-			<FAQ faqs={faqs} />
-		</section>
+		<div data-funnel-section="faq">
+			<FAQ faqs={faqs} title="Preguntas frecuentes sobre FemmBarre" />
+		</div>
 
 		<!-- TODO: Testimonials — descomentar cuando haya alumnas reales
 		<section class="bg-accent/5 py-20">
@@ -431,49 +331,44 @@ const phoneNumber = import.meta.env.WHATSAPP_NUMBER
 	-->
 
 		<!-- CTA / Pricing -->
-		<section class="py-20" data-funnel-section="pricing_cta">
-			<div class="container mx-auto px-4 lg:px-8">
-				<div
-					class="from-accent/10 via-background to-coral/10 border-accent/20 mx-auto max-w-3xl rounded-3xl border bg-gradient-to-br p-12 text-center"
-					data-animate="animate-fade-up"
-					data-animate-duration="1s"
-				>
-					<h2 class="font-display text-primary mb-4 text-3xl lg:text-4xl">
-						Empieza hoy tus clases de FemmBarre
+		<section class="bg-coral-light/20 py-16 lg:py-24" data-funnel-section="pricing_cta">
+			<div
+				class="container mx-auto grid max-w-5xl items-center gap-10 px-4 lg:grid-cols-2 lg:gap-16 lg:px-8"
+			>
+				<div>
+					<h2 class="font-display text-primary text-3xl text-balance lg:text-4xl">
+						Empieza esta semana
 					</h2>
-					<p class="text-muted-foreground mx-auto mb-8 max-w-lg">
-						Únete a la comunidad de mamás que cuidan su cuerpo y su mente durante el embarazo.
-						Cancela cuando quieras.
+					<FeatureList
+						items={includedFeatures}
+						marker="check"
+						color="accent"
+						class="mt-6 space-y-3"
+					/>
+				</div>
+				<div class="bg-background rounded-3xl p-8">
+					<p>
+						<span class="font-display text-primary text-5xl">{serviceData.priceMin}€</span>
+						<span class="text-muted-foreground">al mes</span>
 					</p>
-					<div class="mb-6 flex items-center justify-center gap-4">
-						<span class="font-display text-primary text-5xl">35€</span>
-						<span class="text-muted-foreground">/mes</span>
+					<div class="mt-6" data-reserve-cta>
+						<Button
+							href={subscribeUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							variant="hero"
+							size="lg"
+							class="w-full"
+							data-subscribe="pricing"
+						>
+							Suscribirme
+						</Button>
 					</div>
-					<ul
-						class="text-muted-foreground mb-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm"
-					>
-						{
-							includedFeatures.map((feature) => (
-								<li class="flex items-center gap-2">
-									<svg
-										class="text-accent h-4 w-4 flex-shrink-0"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="3"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-									>
-										<polyline points="20 6 9 17 4 12" />
-									</svg>
-									{feature}
-								</li>
-							))
-						}
-					</ul>
-					<div data-reserve-cta>
-						<Button id="subscribe-cta-btn" variant="hero" size="lg"> Suscribirse ahora </Button>
-					</div>
+					<MariaNote class="mt-7">
+						Las clases las da <a href="/sobre-mi" class="text-primary underline underline-offset-4"
+							>María Belenguer</a
+						>, matrona e instructora de Barre.
+					</MariaNote>
 				</div>
 			</div>
 		</section>
@@ -481,51 +376,34 @@ const phoneNumber = import.meta.env.WHATSAPP_NUMBER
 
 	<FloatingReserve
 		serviceName={serviceName}
-		priceLabel="35€"
+		priceLabel={`${serviceData.priceMin}€`}
 		caption="mes"
 		ctaLabel="Suscribirse"
 	/>
 	<SectionFunnel />
 </Layout>
 
-<script define:vars={{ phoneNumber, serviceName }}>
+<script is:inline define:vars={{ serviceName }}>
 	document.addEventListener("DOMContentLoaded", async () => {
-		const subscribeBtn = document.getElementById("subscribe-btn")
-		const subscribeCta = document.getElementById("subscribe-cta-btn")
-		const subscribeFloating = document.querySelector("#floating-reserve button")
-		const trialBtn = document.getElementById("trial-btn")
-
-		const handleSubscribe = (ctaPosition) => {
-			if (typeof window.gtag === "function") {
-				window.gtag("event", "cta_click", {
-					cta_type: "subscribe",
-					cta_label: serviceName,
-					cta_position: ctaPosition,
-					page: window.location.pathname,
-				})
-			}
-			const message = encodeURIComponent(
-				`Hola! Me interesa suscribirme a *${serviceName}* de *Femm tribu*.`
-			)
-			window.open(`https://wa.me/34${phoneNumber}?text=${message}`, "_blank")
-		}
-
-		const handleTrial = () => {
-			if (typeof window.gtag === "function") {
-				window.gtag("event", "cta_click", {
-					cta_type: "free_trial",
-					cta_label: serviceName,
-					page: window.location.pathname,
-				})
-			}
-			const message = encodeURIComponent(
-				`Hola! Me gustaría probar una clase gratuita de *${serviceName}* de *Femm tribu*.`
-			)
-			window.open(`https://wa.me/34${phoneNumber}?text=${message}`, "_blank")
-		}
+		const floating = document.querySelector("#floating-reserve a")
+		floating?.setAttribute("data-subscribe", "floating")
+		const links = document.querySelectorAll("a[data-subscribe]")
 
 		// Check if logged-in user has active FemmBarre subscription
 		let hasActiveFemmBarre = false
+
+		links.forEach((link) =>
+			link.addEventListener("click", () => {
+				if (typeof window.gtag !== "function") return
+				window.gtag("event", "cta_click", {
+					cta_type: hasActiveFemmBarre ? "go_to_course" : "subscribe",
+					cta_label: serviceName,
+					cta_position: link.dataset.subscribe,
+					page: window.location.pathname,
+				})
+			})
+		)
+
 		try {
 			const res = await fetch("/api/user/me")
 			if (res.ok) {
@@ -535,29 +413,12 @@ const phoneNumber = import.meta.env.WHATSAPP_NUMBER
 		} catch (_) {
 			// Not logged in or request failed — show default subscribe buttons
 		}
+		if (!hasActiveFemmBarre) return
 
-		if (hasActiveFemmBarre) {
-			const courseUrl = "/cursos/femmbarre-maternity/"
-			for (const btn of [subscribeBtn, subscribeCta, subscribeFloating]) {
-				if (!btn) continue
-				btn.textContent = "Ir al curso"
-				btn.addEventListener("click", () => {
-					if (typeof window.gtag === "function") {
-						window.gtag("event", "cta_click", {
-							cta_type: "go_to_course",
-							cta_label: serviceName,
-							page: window.location.pathname,
-						})
-					}
-					window.location.href = courseUrl
-				})
-			}
-		} else {
-			subscribeBtn?.addEventListener("click", () => handleSubscribe("hero"))
-			subscribeCta?.addEventListener("click", () => handleSubscribe("pricing"))
-			subscribeFloating?.addEventListener("click", () => handleSubscribe("floating"))
-		}
-
-		trialBtn?.addEventListener("click", handleTrial)
+		links.forEach((link) => {
+			link.textContent = "Ir al curso"
+			link.href = "/cursos/femmbarre-maternity"
+			link.removeAttribute("target")
+		})
 	})
 </script>

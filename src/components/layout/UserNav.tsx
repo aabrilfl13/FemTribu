@@ -60,7 +60,7 @@ export default function UserNav({ initialUser }: UserNavProps) {
 				</a>
 				<a
 					href="/auth/register"
-					className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#B85440] to-[#D88B7D] px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-lg"
+					className="bg-accent text-cream hover:bg-terracotta-dark inline-flex items-center justify-center rounded-full px-6 py-2.5 text-sm transition-colors duration-300"
 				>
 					Regístrate
 				</a>

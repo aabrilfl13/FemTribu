@@ -1,8 +1,5 @@
 ---
-/**
- * FAQ Component - Preguntas frecuentes con diseño minimalista
- */
-
+/** FAQ — native <details> accordion: works without JS and keeps answers in the HTML. */
 interface FAQ {
 	question: string
 	answer: string
@@ -17,97 +14,46 @@ interface Props {
 const { faqs, title = "Preguntas frecuentes", subtitle } = Astro.props
 ---
 
-<section class="pb-16 lg:pb-24">
+<section class="py-16 lg:py-24">
 	<div class="container mx-auto px-4 lg:px-8">
 		<div class="mx-auto max-w-3xl">
-			<div class="mb-12 text-center">
-				<h2
-					class="font-display text-primary mb-4 text-3xl md:text-4xl"
-					data-animate="animate-fade-in"
-					data-animate-duration="1s"
-				>
-					{title}
-				</h2>
+			<div class="mb-10 text-center">
+				<h2 class="font-display text-primary text-3xl text-balance md:text-4xl">{title}</h2>
 				{
 					subtitle && (
-						<p
-							class="text-muted-foreground font-body mx-auto max-w-2xl text-lg"
-							data-animate="animate-fade-in"
-							data-animate-duration="1s"
-							data-animate-delay="0.1s"
-						>
+						<p class="text-muted-foreground mx-auto mt-4 max-w-2xl text-lg text-pretty">
 							{subtitle}
 						</p>
 					)
 				}
 			</div>
 
-			<div
-				class="border-border/40 divide-border/40 divide-y border-t border-b"
-				data-animate="animate-fade-in"
-				data-animate-duration="1s"
-				data-animate-delay="0.2s"
-			>
+			<div class="border-forest/20 divide-forest/20 divide-y border-y">
 				{
 					faqs.map((faq) => (
-						<div class="group">
-							<button
-								class="faq-button flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left"
-								aria-expanded="false"
-							>
-								<h3 class="font-display text-primary text-base md:text-lg">{faq.question}</h3>
+						<details class="group">
+							<summary class="text-primary hover:text-accent flex cursor-pointer list-none items-center justify-between gap-4 py-5 transition-colors [&::-webkit-details-marker]:hidden">
+								<h3 class="font-display text-lg text-pretty">{faq.question}</h3>
 								<svg
-									class="text-muted-foreground faq-icon h-5 w-5 flex-shrink-0 transition-transform duration-200"
+									class="h-5 w-5 flex-shrink-0 transition-transform duration-200 group-open:rotate-180"
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
 									stroke-width="1.5"
 									stroke-linecap="round"
 									stroke-linejoin="round"
+									aria-hidden="true"
 								>
 									<path d="M6 9l6 6 6-6" />
 								</svg>
-							</button>
-							<div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
-								<p class="text-muted-foreground font-body pb-5 text-sm leading-relaxed md:text-base">
-									{faq.answer}
-								</p>
-							</div>
-						</div>
+							</summary>
+							<p class="text-muted-foreground max-w-[68ch] pb-6 leading-relaxed text-pretty">
+								{faq.answer}
+							</p>
+						</details>
 					))
 				}
 			</div>
 		</div>
 	</div>
 </section>
-
-<script>
-	function initFAQ() {
-		const faqButtons = document.querySelectorAll(".faq-button")
-
-		faqButtons.forEach((button) => {
-			button.addEventListener("click", () => {
-				const content = button.nextElementSibling as HTMLElement
-				const icon = button.querySelector(".faq-icon") as HTMLElement
-				const isExpanded = button.getAttribute("aria-expanded") === "true"
-
-				// Toggle current FAQ
-				if (isExpanded) {
-					button.setAttribute("aria-expanded", "false")
-					content.style.maxHeight = "0"
-					icon.style.transform = "rotate(0deg)"
-				} else {
-					button.setAttribute("aria-expanded", "true")
-					content.style.maxHeight = content.scrollHeight + "px"
-					icon.style.transform = "rotate(180deg)"
-				}
-			})
-		})
-	}
-
-	// Initialize on page load
-	initFAQ()
-
-	// Reinitialize on Astro navigation
-	document.addEventListener("astro:page-load", initFAQ)
-</script>

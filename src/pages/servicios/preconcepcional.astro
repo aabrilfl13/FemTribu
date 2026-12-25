@@ -1,16 +1,16 @@
 ---
 import ServiceDetail from "@/components/ui/ServiceDetail.astro"
-import { CONSULTATION_DURATION, SERVICES } from "@/data/services"
+import { SERVICES } from "@/data/services"
 
 export const prerender = true
 
 const service = SERVICES.preconcepcional
-const motif = "/images/icons/illustrations/ilustracion-negro_03.svg"
+const motif = "/images/icons/illustrations/ilustracion-negro_21.svg"
 
 const aboutBody = [
-	"La consulta preconcepcional es una visita con matrona pensada para preparar tu cuerpo y tu mente antes de buscar el embarazo. Cuidar tu salud en los meses previos a la concepción mejora la fertilidad y sienta las bases de un embarazo más sano.",
-	"Revisamos tu estado de salud general y tus hábitos, tu ciclo menstrual y tu ventana de ovulación, y valoramos la nutrición y la suplementación básica (como el ácido fólico) que conviene iniciar antes de la gestación. También resolvemos tus dudas y acompañamos las emociones que rodean esta decisión.",
-	"La consulta dura 60 minutos, es personalizada y puedes realizarla online o presencial en Valencia. Pueden acudir tanto mujeres como parejas que estén planificando la maternidad.",
+	"La consulta preconcepcional es una visita con matrona antes de buscar el embarazo. Sirve para cuidar tu salud en los meses previos a la concepción y llegar al embarazo en buenas condiciones.",
+	"Revisamos tu salud general y tus hábitos, tu ciclo menstrual y tu ventana de ovulación. También vemos tu alimentación y la suplementación básica que conviene empezar antes, como el ácido fólico. Y dejamos tiempo para tus dudas y para cómo estás viviendo esta decisión.",
+	"Dura 60 minutos y puedes hacerla online o en Valencia.",
 ]
 
 const work = [
@@ -77,11 +77,8 @@ const related = [
 	serviceName="Consulta Preconcepcional"
 	color="sage"
 	motif={motif}
-	eyebrow={`Consulta · ${service.priceMin}€ · ${CONSULTATION_DURATION}`}
-	h1Lead="Consulta"
-	h1Accent="Preconcepcional"
-	h1Tail="en Valencia y Online"
-	intro="Para mujeres y parejas que desean preparar el embarazo de forma consciente y saludable. Un espacio para revisar tu estado actual y darte herramientas para optimizar tu fertilidad."
+	h1="Consulta preconcepcional en Valencia y online"
+	intro="Si quieres buscar un embarazo, revisamos cómo estás ahora y qué puedes cuidar antes: ciclo, ovulación, alimentación y suplementos. Puedes venir sola o con tu pareja."
 	aboutTitle="¿Qué es una consulta preconcepcional?"
 	aboutBody={aboutBody}
 	work={work}

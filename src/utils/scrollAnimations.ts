@@ -1,15 +1,17 @@
 /**
  * Scroll-triggered animations utility
- * Observes elements and triggers animations when they enter the viewport
- * Animations only play once per element
+ * Animates elements as they enter the viewport, once per element.
+ *
+ * Content is never hidden while it waits: crawlers, AI browsers and full-page
+ * renders that do not scroll must still see the whole page.
  */
 
 export function initScrollAnimations() {
 	// Configuration
 	const observerOptions = {
 		root: null, // Use viewport as root
-		rootMargin: "0px 0px -100px 0px", // Trigger slightly before element is fully visible
-		threshold: 0.03, // Trigger when 3% of element is visible
+		rootMargin: "0px",
+		threshold: 0, // Fire at the very edge, before the element can be read
 	}
 
 	// Find all elements with data-animate attribute
@@ -55,8 +57,8 @@ export function initScrollAnimations() {
 
 	// Observe all animated elements
 	animatedElements.forEach((element) => {
-		// Initially hide elements that will animate in
-		element.classList.add("opacity-0")
+		// Already on screen at load: leave it alone, animating it would only flash
+		if (element.getBoundingClientRect().top < window.innerHeight) return
 		observer.observe(element)
 	})
 }

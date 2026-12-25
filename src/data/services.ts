@@ -64,7 +64,7 @@ export const SERVICES: Record<string, ServiceData> = {
 		seo: {
 			title: "Asesora de Lactancia en Valencia y Online | Femm tribu",
 			description:
-				"Asesora de lactancia y matrona en Valencia y online. Te ayudo con el agarre, el dolor, las grietas, la producción, el sacaleches, la vuelta al trabajo y el destete. 50€ · 60 min.",
+				"Asesora de lactancia y matrona en Valencia y online. Te ayudo con el agarre, el dolor, las grietas, la producción de leche y el destete. 60 minutos, 50€.",
 		},
 	},
 	preparacionParto: {
@@ -81,9 +81,9 @@ export const SERVICES: Record<string, ServiceData> = {
 		serviceType: "Preparación al Parto",
 		type: "consulta",
 		seo: {
-			title: "Preparación al Parto Valencia y Online | Matrona | Femm tribu",
+			title: "Preparación al parto en Valencia y online | Femm tribu",
 			description:
-				"Preparación al parto individual con matrona en Valencia y online. Fisiología del parto, plan de parto, gestión del miedo y posparto. Consulta 50€ / 60 min. Programa grupal bajo demanda.",
+				"Preparación al parto con matrona, en Valencia u online. Resuelve tus dudas sobre el parto, el plan de parto, el miedo y el posparto. 60 minutos, 50€.",
 		},
 	},
 	menopausia: {
@@ -100,9 +100,9 @@ export const SERVICES: Record<string, ServiceData> = {
 		serviceType: "Menopausia",
 		type: "consulta",
 		seo: {
-			title: "Menopausia Valencia y Online | Consulta Matrona | Femm tribu",
+			title: "Consulta de menopausia online con matrona | Femm tribu",
 			description:
-				"Consulta de menopausia online con María Belenguer, matrona. Gestión de sofocos, sueño, cambios emocionales, sequedad vaginal y salud ósea. Enfoque natural y basado en evidencia. 50€ / 60 min.",
+				"Consulta de menopausia online con María Belenguer, matrona. Sofocos, sueño, cambios de ánimo, sequedad vaginal y salud ósea. 60 minutos, 50€.",
 		},
 	},
 	saludHormonal: {
@@ -119,9 +119,9 @@ export const SERVICES: Record<string, ServiceData> = {
 		serviceType: "Salud Hormonal",
 		type: "consulta",
 		seo: {
-			title: "Salud Hormonal Femenina Valencia | Matrona | Femm tribu",
+			title: "Salud hormonal femenina en Valencia y online | Femm tribu",
 			description:
-				"Consulta de salud hormonal femenina con María Belenguer. Dolor menstrual, SPM, ciclos irregulares y desajustes hormonales. Matrona en Valencia y online. 50€ / 60 min.",
+				"Consulta de salud hormonal con matrona en Valencia y online. Dolor menstrual, SPM, ciclos irregulares y desajustes hormonales. 60 minutos, 50€.",
 		},
 	},
 	conoceTuCiclo: {
@@ -138,9 +138,9 @@ export const SERVICES: Record<string, ServiceData> = {
 		serviceType: "Pack Conoce tu Ciclo",
 		type: "pack",
 		seo: {
-			title: "Conoce tu Ciclo — Acompañamiento Menstrual 3 Meses | Femm tribu",
+			title: "Conoce tu Ciclo: 3 meses con una matrona | Femm tribu",
 			description:
-				"Pack 'Conoce tu Ciclo': 3 meses de acompañamiento online con matrona para entender tu ciclo menstrual, interpretar síntomas y conectar con tu cuerpo. 120€.",
+				"Tres meses de acompañamiento online con una matrona para entender tu ciclo menstrual, registrar tus síntomas e interpretarlos. Pack completo, 120€.",
 		},
 	},
 	preconcepcional: {
@@ -157,9 +157,9 @@ export const SERVICES: Record<string, ServiceData> = {
 		serviceType: "Consulta Preconcepcional",
 		type: "consulta",
 		seo: {
-			title: "Consulta Preconcepcional Valencia y Online | Matrona | Femm tribu",
+			title: "Consulta preconcepcional en Valencia y online | Femm tribu",
 			description:
-				"Consulta preconcepcional con matrona en Valencia y online. Preparación consciente del embarazo: ciclo, ovulación, nutrición y suplementación. Para mujeres y parejas. 50€ / 60 min.",
+				"Prepara tu embarazo con una matrona, en Valencia u online. Ciclo, ovulación, nutrición y suplementos, para mujeres y parejas. 60 minutos, 50€.",
 		},
 	},
 	femmbarre: {
@@ -176,9 +176,9 @@ export const SERVICES: Record<string, ServiceData> = {
 		serviceType: "FemmBarre Maternity",
 		type: "subscription",
 		seo: {
-			title: "FemmBarre Maternity — Barre Prenatal Online | Femm tribu",
+			title: "Barre prenatal online: FemmBarre Maternity | Femm tribu",
 			description:
-				"Barre prenatal online para embarazadas. Clase nueva cada semana guiada por María, matrona e instructora de Barre. Movimiento consciente adaptado al embarazo. 35€/mes sin permanencia.",
+				"Clases online de barre para embarazadas, guiadas por una matrona e instructora de Barre. Una clase nueva cada semana. 35€ al mes, sin permanencia.",
 		},
 	},
 } as const
@@ -203,9 +203,9 @@ export const ADDON_SERVICES: Record<string, AddonServiceData> = {
 			"Instrucciones de cuidado posteriores",
 		],
 		seo: {
-			title: "Pendientes para Bebés en Valencia por Matrona | Femm tribu",
+			title: "Pendientes para bebés en Valencia con matrona | Femm tribu",
 			description:
-				"Colocación de pendientes para bebés en Valencia por matrona profesional. Materiales hipoalergénicos certificados, entorno seguro e instrucciones de cuidado incluidas.",
+				"Una matrona pone los pendientes a tu bebé en Valencia. Materiales hipoalergénicos certificados, entorno higiénico y pautas de cuidado por escrito. 60€.",
 		},
 	},
 }

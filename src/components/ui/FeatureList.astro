@@ -36,8 +36,8 @@ const defaultContainer =
 			: "space-y-2"
 const container = className ?? defaultContainer
 
-const itemBase = marker === "check" ? "flex items-start gap-3" : "flex items-center gap-3"
-const textSize = size === "sm" ? "text-xs" : ""
+const itemBase = marker === "check" ? "flex items-start gap-3" : "flex items-start gap-3"
+const textSize = size === "sm" ? "text-sm" : ""
 ---
 
 <ul class={container}>
@@ -65,7 +65,7 @@ const textSize = size === "sm" ? "text-xs" : ""
 						</svg>
 					</span>
 				) : (
-					<span class:list={[t.dot, "h-1.5 w-1.5 flex-shrink-0 rounded-full"]} />
+					<span class:list={[t.dot, "mt-[0.6em] h-1.5 w-1.5 flex-shrink-0 rounded-full"]} />
 				)}
 				<span>{item}</span>
 			</li>
